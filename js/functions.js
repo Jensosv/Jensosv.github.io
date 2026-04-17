@@ -1,6 +1,8 @@
+// Typing Effect
 const words = [
-    { text: "Android", color: "#51ff00ff" },
-    { text: "Backend", color: "black" }
+    { text: "Android", color: "var(--accent-primary)" },
+    { text: "Backend", color: "var(--accent-secondary)" },
+    { text: "Frontend", color: "var(--text-primary)" }
 ];
 
 const typingElement = document.getElementById("typing-text");
@@ -69,7 +71,34 @@ window.addEventListener("scroll", () => {
             link.classList.add("active");
         }
     });
+    
+    // Navbar glassmorphism effect on scroll
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+    } else {
+        navbar.classList.remove('navbar-scrolled');
+    }
 });
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+// Intersection Observer for scroll animations
+const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+};
+
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Stop observing once it's visible
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(element => {
+    observer.observe(element);
+});

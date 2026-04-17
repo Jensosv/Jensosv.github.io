@@ -4,35 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edwin Martínez</title>
+    <title>Edwin Martínez - Portfolio</title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme.js"></script>
 </head>
 
-<body>
+<body class="">
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-lg sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand rounded" href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" target="_blank">
-                <i class="fa-brands fa-linkedin fa-2x linkedin-icon"></i>
-            </a>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center gap-3">
+                <a class="navbar-brand rounded" href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" target="_blank">
+                    <i class="fa-brands fa-linkedin fa-2x"></i>
+                </a>
 
-            <a class="navbar-brand rounded" href="https://github.com/Jensosv" target="_blank">
-                <i class="fa-brands fa-github fa-2x"></i>
-            </a>
+                <a class="navbar-brand rounded" href="https://github.com/Jensosv" target="_blank">
+                    <i class="fa-brands fa-github fa-2x"></i>
+                </a>
+            </div>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
-
                 <i class="fa-solid fa-bars" id="menuIcon"></i>
             </button>
 
@@ -41,27 +44,29 @@
                 <ul class="navbar-nav ms-auto gap-3">
                     <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Conocimientos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#work-experience">Mi Experiencia</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#study">Estudio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#work-experience">Experiencia</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contáctame</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Conocimientos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- HERO -->
-    <section id="hero" class="hero-section d-flex align-items-center justify-content-center text-center">
-        <div class="hero-overlay"></div>
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
 
-        <div class="hero-content position-relative">
-            <h1 class="page-title">
-                Hola, soy <span class="text-warning">Edwin Martínez</span>
+        <div class="hero-content fade-in">
+            <h1>
+                Hola, soy <span class="text-gradient">Edwin Martínez</span>
             </h1>
 
-            <h3 class="page-title mt-3">
-                Desarrollador <span id="typing-text" class="fw-semibold"></span>
+            <h3>
+                Desarrollador <span id="typing-text" class="fw-semibold" style="color: var(--text-primary);"></span>
                 <span class="typing-cursor fw-bold">|</span>
             </h3>
         </div>
@@ -71,327 +76,357 @@
         </a>
     </section>
 
-    <!-- CONTENEDOR -->
+    <!-- CONTENEDOR PRINCIPAL -->
     <div class="container">
 
         <!-- SOBRE MÍ -->
-        <section id="about" class="mt-4">
-            <h3 class="section-title">Sobre mí</h3>
+        <section id="about" class="fade-in">
+            <h2 class="section-title">Sobre mí</h2>
 
-            <div class="row align-items-center g-4 mt-2">
-                <!-- Contactos -->
-                <div class="col-md-4 text-center">
-                    <img src="img/ed_martinez2.jpeg" alt="Edwin Antonio Martínez Cortez"
-                        class="img-fluid rounded-5 shadow-lg" style="height: 300px !important;" />
+            <div class="row align-items-stretch g-4">
+                <!-- Primera parte del texto -->
+                <div class="col-lg-4 order-2 order-lg-1">
+                    <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                        <p class="fs-5 mb-4">
+                            Soy <strong>Edwin Antonio Martínez Cortez</strong>, <strong>Desarrollador de Software</strong>
+                            con 6 años de experiencia. 
+                        </p>
+                        <p class="mb-0">
+                            Me especializo en la creación de <strong>Aplicaciones Android</strong> y el <strong>Desarrollo Backend</strong>. 
+                            Cuento con experiencia en análisis de requerimientos e integración de servicios, priorizando siempre el rendimiento y la calidad del código.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Mi Info -->
-                <div class="col-md-8">
-                    <p>
-                        Soy <strong>Edwin Antonio Martínez Cortez</strong>, Técnico Ingeniero en Desarrollo de Software
-                        con 6 años de experiencia y sumando,
-                        tengo 28 años, soy de El Salvador. Me especializo en la creación de Aplicaciones Android y el
-                        Desarrollo Backend, con enfoque
-                        en la creación
-                        de
-                        soluciones eficientes, escalables y bien estructuradas.
-                    </p>
+                <!-- Imagen al centro -->
+                <div class="col-lg-4 text-center order-1 order-lg-2 d-flex align-items-center justify-content-center">
+                    <img src="img/ed.jpeg" alt="Edwin Antonio Martínez Cortez" class="img-fluid profile-img shadow-lg w-100"
+                        style="max-height: 400px; object-fit: cover;" />
+                </div>
 
-                    <p>
-                        Cuento con experiencia en el análisis de requerimientos, diseño de lógica de negocio e
-                        integración de
-                        servicios, priorizando siempre el rendimiento, la seguridad y la calidad del código. Me
-                        caracterizo por
-                        ser una persona responsable, autodidacta y orientada a resultados, con interés constante en
-                        aprender
-                        nuevas tecnologías y mejorar mis habilidades profesionales.
-                    </p>
-
-                    <p class="mb-0">
-                        Estoy abierto a nuevos retos y proyectos que me permitan aportar valor, crecer como
-                        desarrollador y
-                        generar soluciones tecnológicas que marquen la diferencia.
-                    </p>
+                <!-- Segunda parte del texto -->
+                <div class="col-lg-4 order-3 order-lg-3">
+                    <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                        <p class="mb-4">
+                            Como parte de mi adaptación a la rápida evolución tecnológica, integro activamente
+                            <strong>Inteligencia Artificial</strong> en mi día a día utilizando <strong>Claude Code</strong> (CLI) y
+                            <strong>Antigravity IDE</strong> para optimizar mi flujo de trabajo.
+                        </p>
+                        <p class="mb-0">
+                            Soy una persona responsable, autodidacta y orientada a resultados. Estoy abierto a nuevos retos que me permitan aportar valor y generar soluciones que marquen la diferencia.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONOCIMIENTOS -->
-        <section id="skills" class="mt-4">
-            <h3 class="section-title">Conocimientos</h3>
+        <!-- EXPERIENCIA Y ESTUDIO -->
+        <section id="work-experience" class="fade-in">
+            <div class="row g-4">
+                <!-- Experiencia -->
+                <div class="col-lg-6">
+                    <h2 class="section-title">Experiencia Laboral</h2>
 
-            <div class="row g-4 mt-2">
+                    <div class="timeline">
+                        <!-- Item 1 -->
+                        <div class="timeline-item timeline-globalpay">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Feb 2023 - Actualidad | En remoto</span>
+                                <h4 class="fw-bold mb-1">Desarrollador Android</h4>
+                                <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
+                                <p class="mb-0">
+                                    Creación de interfaces basadas en prediseño, mantenimiento, desarrollo de nuevas
+                                    funcionalidades, consumo de APIs y publicación en Play Store.
+                                    <br><br>
+                                    Creación de Apps de consola en .NET Core con C# e integraciones en sitios WordPress.
+                                </p>
+                            </div>
+                        </div>
 
-                <div class="col-md-4">
-                    <div class="p-3 border rounded-3 h-100 android-container">
-                        <h6 class="fw-semibold">
-                            <i class="fa-brands fa-android fa-xl"></i>
-                            Desarrollo Android
-                        </h6>
-                        <ul class="mb-0">
-                            <li>Kotlin</li>
-                            <li>JAVA</li>
-                            <li>Jetpack Compose Básico</li>
-                            <li>Diseño XML</li>
-                            <li>MVVM / MVP</li>
-                            <li>Consumo APIs REST</li>
-                            <li>Publicación de apps en Play Store</li>
-                        </ul>
+                        <!-- Item 2 -->
+                        <div class="timeline-item timeline-globalpay">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Ene 2022 - Ene 2023 | En remoto</span>
+                                <h4 class="fw-bold mb-1">Desarrollador Backend</h4>
+                                <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
+                                <p class="mb-0">
+                                    Integraciones backend en sistemas existentes, desarrollo de APIs REST y creación de
+                                    nuevas funcionalidades. Modificación de sitios web ASP.NET y HTML con validaciones
+                                    jQuery y JavaScript.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="timeline-item timeline-carossi">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Nov 2019 - Dic 2021 | Híbrido</span>
+                                <h4 class="fw-bold mb-1">Analista Programador</h4>
+                                <h6 class="text-gradient fw-bold mb-3">Filtros Carossi S.A. de C.V.</h6>
+                                <p class="mb-0">
+                                    Desarrollo de software en PHP (Laravel y CodeIgniter 3). Frontend con Bootstrap y
+                                    Material Design. Funcionalidades en Google Maps con JavaScript e integración de
+                                    servicios AWS (CodeCommit, S3).
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="p-3 border rounded-3 h-100 backend-container">
-                        <h6 class="fw-semibold">
-                            <i class="fa-solid fa-terminal fa-xl"></i>
-                            Desarrollo Backend
-                        </h6>
-                        <ul class="mb-0">
-                            <li>PHP</li>
-                            <li>C# Net Core</li>
-                            <li>C# Net Framework</li>
-                            <li>Node.js Básico</li>
-                            <li>Bases de datos</li>
-                            <li>APIs REST</li>
-                        </ul>
-                    </div>
-                </div>
+                <!-- Estudio -->
+                <div class="col-lg-6">
+                    <h2 class="section-title">Formación Académica</h2>
 
-                <div class="col-md-4">
-                    <div class="p-3 border rounded-3 h-100 text-music fronted-container">
-                        <h6>
-                            <i class="fa-solid fa-laptop-code fa-xl"></i>
-                            Desarrollo Frontend
-                        </h6>
-                        <ul class="mb-0">
-                            <li>HTML5</li>
-                            <li>CSS3 / Bootstrap / MaterializeCSS</li>
-                            <li>JavaScript Vanilla</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-12">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h6 class="fw-semibold">Herramientas</h6>
-
-                        <p class="text-center">Linux / Windows</p>
-                        <p class="text-center">Git / GitHub</p>
-                        <p class="text-center">Android Studio</p>
-                        <p class="text-center">Wordpress</p>
-                        <p class="text-center">MySQL</p>
-                        <p class="text-center">MS SQL SERVER</p>
-                        <p class="text-center">Postman / Insomnia</p>
-                        <p class="text-center">AWS</p>
-                        <p class="text-center">Office</p>
-
-                        <div class="col-md-12 gap-2 text-center">
-                            <i class="fa-brands fa-linux fa-2x text-dark"></i>
-                            <i class="fa-brands fa-windows fa-2x text-primary"></i>
-                            <i class="fa-brands fa-git-alt fa-2x text-danger"></i>
-                            <i class="fa-brands fa-github fa-2x text-dark"></i>
-                            <i class="fa-brands fa-android fa-2x text-success"></i>
-                            <i class="fa-brands fa-wordpress fa-2x text-primary"></i>
-                            <i class="fa-solid fa-database fa-2x text-primary"></i>
-                            <i class="fa-brands fa-aws fa-2x text-warning"></i>
+                    <div class="timeline">
+                        <div class="timeline-item timeline-esfe">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Ene 2017 - Dic 2018</span>
+                                <h4 class="fw-bold mb-1">Técnico Ing. en Desarrollo de Software</h4>
+                                <h6 class="text-gradient fw-bold mb-3">Escuela Superior Franciscana Especializada</h6>
+                                <p class="mb-0">
+                                    Sonzacate, Sonsonate, El Salvador.<br><br>
+                                    Estudio enfocado en planeación de proyectos, fases de desarrollo de software,
+                                    desarrollo web y creación de APIs. Administración y diseño de bases de datos
+                                    relacionales usando MS SQL Server y MySQL.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- EXPERIENCIA -->
-        <section id="work-experience" class="mt-4">
-            <h3 class="section-title">Experiencia Laboral</h3>
+        <!-- PROYECTOS -->
+        <section id="projects" class="fade-in">
+            <h2 class="section-title">Proyectos Destacados</h2>
 
-            <div class="row g-4 mt-2">
-
-                <div class="col-md-12">
-                    <h3 class="fw-semibold text-center text-info mt-4">GlobalPay Solutions</h3>
-                </div>
-
-                <div class="col-md-12">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h4 class="fw-semibold text-success">Desarrollador Android</h4>
-
-                        <ul class="mb-0">
-                            <li>Febrero 2023 - Actualidad <span class="text-info">En remoto</span></li>
-                        </ul>
-
-                        <p class="mt-2">
-                            Encargado de crear las interfaces en base a prediseño, mantenimiento y desarrollo de apps y
-                            nuevas funcionalidades de las mismas, consumo de API's, publicación en la Play Store.
-
-                            <br><br>
-
-                            Otros:
-                            <br>
-                            Creación de Apps de consola en Net Core con C#.
-                            <br>
-                            Integraciónes en sitios Wordpress.
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">
+                            <a href="https://github.com/Jensosv/ado.net-mysql-connection"
+                                class="text-decoration-none text-gradient" target="_blank">Emisor de Correos Gmail</a>
+                        </h5>
+                        <p class="mt-3 flex-grow-1">
+                            Proyecto .NET Core 8. Conexión a base de datos MYSQL utilizando ADO.NET y envío automatizado
+                            de correos electrónicos mediante SMTP de Gmail.
                         </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-csharp me-1">C#</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-net me-1">.NET 8</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-12">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h4 class="fw-semibold text-dark">Desarrollador Backend</h4>
-
-                        <ul class="mb-0">
-                            <li>Enero 2022 - Enero 2023 <span class="text-info">En remoto</span></li>
-                        </ul>
-
-                        <p class="mt-2">
-                            Encargado de Integraciones a nivel de Backend de los sistemas existentes, creación de nuevas
-                            funcionalidades, nuevos sistemas y desarrollo de API REST.
-                            <br><br>
-                            Desarrollo y modificación de sitios web ASP.NET y HTML, validaciones con jQuery,
-                            funcionalidades con JavaScript.
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">Sistema Administrativo</h5>
+                        <p class="mt-3 flex-grow-1">
+                            Plataforma integral para la gestión de usuarios, asignación de roles y generación de
+                            reportes detallados. Interfaz limpia construida con Bootstrap.
                         </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-php me-1">PHP</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-bootstrap me-1">Bootstrap</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">Landing Page Corporativa</h5>
+                        <p class="mt-3 flex-grow-1">
+                            Sitio web corporativo moderno, altamente optimizado para dispositivos móviles, enfocado en
+                            la conversión y presentación de servicios.
+                        </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-html me-1">HTML5</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-css me-1">CSS3</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-js">JS Vanilla</span>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- CONOCIMIENTOS -->
+        <section id="skills" class="fade-in">
+            <h2 class="section-title">Conocimientos</h2>
 
             <div class="row g-4">
 
-                <div class="col-md-12">
-                    <h3 class="fw-semibold text-center text-info mt-4">Filtros Carossi S.A. de C.V.</h3>
-                </div>
-
-                <div class="col-md-12">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h4 class="fw-semibold text-dark">Analista Programador</h4>
-
-                        <ul class="mb-0">
-                            <li>Noviembre 2019 - Diciembre 2021 <span class="text-info">Primer año presencial luego en
-                                    remoto</span></li>
+                <!-- Android -->
+                <div class="col-md-4">
+                    <div class="glass-card accent-hover">
+                        <i class="fa-brands fa-android skill-icon"></i>
+                        <h4 class="fw-bold mb-4">Android</h4>
+                        <ul class="skills-list">
+                            <li>Kotlin & JAVA</li>
+                            <li>Jetpack Compose Básico</li>
+                            <li>Diseño XML</li>
+                            <li>Patrones MVVM / MVP</li>
+                            <li>Consumo APIs REST</li>
+                            <li>Publicación en Play Store</li>
                         </ul>
-
-                        <p class="mt-2">
-                            Desarrollo de software en PHP, frameworks Laravel y Codeigniter 3, frontend con Bootstrap y
-                            Material
-                            Desing, funcionalidades en Google Maps con Javascript.
-                            <br><br>
-                            Integrar funcionalidades de AWS como AWS Code Commit, S3, etc.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ESTUDIO -->
-        <section id="study" class="mt-4">
-            <h3 class="section-title">Estudio</h3>
-
-            <div class="row g-4 mt-2">
-                <div class="col-md-12">
-                    <div class="p-3 border rounded-3 h-100 text-center">
-                        <h3 class="fw-semibold text-warning">Técnico Ingeniero en Desarrollo de Software</h3>
-
-                        <p>
-                            Escuela Superior Franciscana Especializada
-                            <br>
-                            Enero 2017 - Diciembre 2018
-                            <br>
-                            Sonzacate, Sonsonate, El Salvador.
-                            <br>
-                            Estudié planeación de proyectos, coordinación en grupos,
-                            fases de desarrollo de software, aprendí sobre
-                            desarrollo web y API's, bases de datos en MS SQL Server y MySQL.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROYECTOS -->
-        <section id="projects" class="mt-4">
-            <h3 class="section-title">Proyectos</h3>
-
-            <div class="row g-4 mt-2">
-                <div class="col-md-6 col-lg-4">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h6 class="fw-semibold text-info"><a href="https://github.com/Jensosv/ado.net-mysql-connection"
-                                class="nav-link" target="_blank">Emisor de correos gmail</a></h6>
-                        <p class="small text-muted">
-                            Proyecto Net Core 8, Conexión a MYSQL con ADO.NET y envío de correo gmail a correos gmail.
-                        </p>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h6 class="fw-semibold">Sistema Administrativo</h6>
-                        <p class="small text-muted">
-                            Gestión de usuarios, roles y reportes usando Bootstrap.
-                        </p>
+                <!-- Backend -->
+                <div class="col-md-4">
+                    <div class="glass-card accent-hover">
+                        <i class="fa-solid fa-server skill-icon"></i>
+                        <h4 class="fw-bold mb-4">Backend</h4>
+                        <ul class="skills-list">
+                            <li>PHP</li>
+                            <li>C# .NET Core & Framework</li>
+                            <li>Node.js Básico</li>
+                            <li>Diseño y consumo de APIs REST</li>
+                            <li>Arquitectura de Software</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="p-3 border rounded-3 h-100">
-                        <h6 class="fw-semibold">Landing Page</h6>
-                        <p class="small text-muted">
-                            Sitio corporativo optimizado para móviles.
-                        </p>
+                <!-- Frontend -->
+                <div class="col-md-4">
+                    <div class="glass-card accent-hover">
+                        <i class="fa-solid fa-laptop-code skill-icon"></i>
+                        <h4 class="fw-bold mb-4">Frontend</h4>
+                        <ul class="skills-list">
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript Vanilla</li>
+                            <li>Bootstrap / MaterializeCSS</li>
+                            <li>Diseño Responsivo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Herramientas -->
+                <div class="col-12 mt-4">
+                    <div class="glass-card">
+                        <h4 class="fw-bold text-center mb-3">Herramientas y Tecnologías</h4>
+                        <div class="tools-grid">
+                            <div class="tool-item">
+                                <i class="fa-brands fa-linux color-linux"></i>
+                                <p>Linux</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-brands fa-git-alt color-git"></i>
+                                <p>Git</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-brands fa-github color-github"></i>
+                                <p>GitHub</p>
+                            </div>
+
+                            <div class="tool-item">
+                                <i class="fa-solid fa-terminal color-claude"></i>
+                                <p>Claude Code</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-solid fa-wand-magic-sparkles color-antigravity"></i>
+                                <p>Antigravity IDE</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-brands fa-android color-android"></i>
+                                <p>Android Studio</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-solid fa-database color-sqlserver"></i>
+                                <p>SQL Server</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-solid fa-database color-mysql"></i>
+                                <p>MySQL</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-brands fa-aws color-aws"></i>
+                                <p>AWS</p>
+                            </div>
+                            <div class="tool-item">
+                                <i class="fa-brands fa-wordpress color-wordpress"></i>
+                                <p>Wordpress</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- CONTACTO -->
-        <section id="contact" class="mt-4">
-            <h3 class="section-title">Contáctame</h3>
+        <section id="contact" class="fade-in mb-5">
+            <h2 class="section-title">Contáctame</h2>
 
-            <div class="row g-4 mt-2">
-                <div class="col-md-6">
-                    <p>
-                        Si quieres tener una charla, tienes algún proyecto en mente, alguna pregunta, sugerencia o
-                        simplemente quieres
-                        saludar...
-                    </p>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4" style="color: var(--text-primary);">¿Hablamos?</h4>
+                        <p class="mb-5">
+                            Si tienes algún proyecto en mente, una oportunidad laboral, alguna pregunta o simplemente
+                            quieres saludar, no dudes en escribirme.
+                        </p>
 
-                    <div class="mt-3 d-flex align-items-center gap-3">
-                        <i class="fa-solid fa-envelope"></i>
-                        <a href="mailto:eammartinez19@gmail.com">
-                            eammartinez19@gmail.com
-                        </a>
-                    </div>
+                        <div class="contact-info">
+                            <a href="mailto:eammartinez19@gmail.com" class="text-decoration-none">
+                                <div class="contact-item">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>eammartinez19@gmail.com</span>
+                                </div>
+                            </a>
 
-                    <div class="mt-3 d-flex align-items-center gap-3">
-                        <i class="fa-solid fa-mobile-button" style="color: #63E6BE;"></i>
-                        <a href="tel:+50369758576">
-                            (+503) 6975-8576
-                        </a>
-                    </div>
+                            <a href="tel:+50369758576" class="text-decoration-none">
+                                <div class="contact-item">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                    <span>(+503) 6975-8576</span>
+                                </div>
+                            </a>
 
-                    <div class="mt-3 d-flex align-items-center gap-3">
-                        <i class="fa-solid fa-location-dot" style="color: #B197FC;"></i>
-                        <span>Apaneca, Ahuachapán, El Salvador.</span>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Apaneca, Ahuachapán, El Salvador</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-6">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15494.424191581842!2d-89.81032423286364!3d13.862670177206335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f62bc4dd3b16a35%3A0x56b4e32c32558b0a!2sApanhecat!5e0!3m2!1ses-419!2ssv!4v1658295771633!5m2!1ses-419!2ssv"
-                        width="100%" height="350" style="border:0;border-radius: 10px;" allowfullscreen=""
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="col-lg-6">
+                    <div class="glass-card h-100 p-2 overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15494.424191581842!2d-89.81032423286364!3d13.862670177206335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f62bc4dd3b16a35%3A0x56b4e32c32558b0a!2sApanhecat!5e0!3m2!1ses-419!2ssv!4v1658295771633!5m2!1ses-419!2ssv"
+                            width="100%" height="100%" style="border:0; min-height: 350px; border-radius: 12px;"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
 
     <!-- FOOTER -->
-    <footer class="py-3 my-4">
-        <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-            <li class="nav-item"><a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/"
-                    class="nav-link px-2 text-body-secondary" target="_blank"><i
-                        class="fa-brands fa-linkedin fa-2x linkedin-icon"></i></a></li>
-            <li class="nav-item"><a href="https://github.com/Jensosv" class="nav-link px-2 text-body-secondary"
-                    target="_blank"><i class="fa-brands fa-github fa-2x"></i></a></li>
-        </ul>
-        <p class="text-center text-body-secondary">© <span id="current-year"></span> Edwin Martínez</p>
+    <footer class="py-4 mt-5" style="background: var(--glass-bg); border-top: 1px solid var(--border-color);">
+        <div class="container text-center">
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" class="text-secondary hover-white transition"
+                    target="_blank">
+                    <i class="fa-brands fa-linkedin fa-2x"></i>
+                </a>
+                <a href="https://github.com/Jensosv" class="text-secondary hover-white transition" target="_blank">
+                    <i class="fa-brands fa-github fa-2x"></i>
+                </a>
+            </div>
+            <p class="text-secondary mb-0">© <span id="current-year"></span> Edwin Martínez. Todos los derechos
+                reservados.</p>
+        </div>
     </footer>
+
+    <!-- Theme Toggle Button Floating -->
+    <button id="themeToggleBtn" class="floating-theme-btn" title="Alternar modo claro/oscuro">
+        <i class="fa-solid fa-sun fa-xl" id="themeIcon"></i>
+    </button>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
