@@ -10,8 +10,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -45,8 +46,8 @@
                     <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
                     <li class="nav-item"><a class="nav-link" href="#work-experience">Experiencia</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="#skills">Conocimientos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
                 </ul>
             </div>
@@ -55,9 +56,9 @@
 
     <!-- HERO -->
     <section id="hero" class="hero-section">
-        <div class="hero-bg-shapes">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
+        <!-- Fondo minimalista animado -->
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
         </div>
 
         <div class="hero-content fade-in">
@@ -76,11 +77,14 @@
         </a>
     </section>
 
-    <!-- CONTENEDOR PRINCIPAL -->
-    <div class="container">
+    <!-- CONTENEDOR PRINCIPAL - REMOVIDO PARA SECCIONES FULL-WIDTH -->
 
         <!-- SOBRE MÍ -->
-        <section id="about" class="fade-in">
+        <section id="about" class="fade-in section-with-bg">
+            <div class="bg-modern-container">
+                <div class="modern-pattern"></div>
+            </div>
+            <div class="container">
             <h2 class="section-title">Sobre mí</h2>
 
             <div class="row align-items-stretch g-4">
@@ -88,8 +92,8 @@
                 <div class="col-lg-4 order-2 order-lg-1">
                     <div class="glass-card h-100 d-flex flex-column justify-content-center">
                         <p class="fs-5 mb-4">
-                            Soy <strong>Edwin Antonio Martínez Cortez</strong>, <strong>Desarrollador de Software</strong>
-                            con 6 años de experiencia. 
+                            Soy un <strong>Desarrollador de Software</strong>
+                            con más de 6 años de experiencia construyendo soluciones tecnológicas escalables.
                         </p>
                         <p class="mb-0">
                             Me especializo en la creación de <strong>Aplicaciones Android</strong> y el <strong>Desarrollo Backend</strong>. 
@@ -118,10 +122,15 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
         <!-- EXPERIENCIA Y ESTUDIO -->
-        <section id="work-experience" class="fade-in">
+        <section id="work-experience" class="fade-in section-with-bg">
+            <div class="bg-modern-container">
+                <div class="modern-pattern"></div>
+            </div>
+            <div class="container">
             <div class="row g-4">
                 <!-- Experiencia -->
                 <div class="col-lg-6">
@@ -136,8 +145,9 @@
                                 <h4 class="fw-bold mb-1">Desarrollador Android</h4>
                                 <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
                                 <p class="mb-0">
-                                    Creación de interfaces basadas en prediseño, mantenimiento, desarrollo de nuevas
-                                    funcionalidades, consumo de APIs y publicación en Play Store.
+                                    Migración de aplicaciones legacy en XML a Jetpack Compose, implementando Clean Architecture y Feature by Package.
+                                    Liderando la transición técnica con una aplicación completamente migrada y otras en proceso. Mantenimiento, 
+                                    desarrollo de nuevas funcionalidades, consumo de APIs y publicación en Play Store.
                                     <br><br>
                                     Creación de Apps de consola en .NET Core con C# e integraciones en sitios WordPress.
                                 </p>
@@ -198,65 +208,15 @@
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- PROYECTOS -->
-        <section id="projects" class="fade-in">
-            <h2 class="section-title">Proyectos Destacados</h2>
-
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">
-                            <a href="https://github.com/Jensosv/ado.net-mysql-connection"
-                                class="text-decoration-none text-gradient" target="_blank">Emisor de Correos Gmail</a>
-                        </h5>
-                        <p class="mt-3 flex-grow-1">
-                            Proyecto .NET Core 8. Conexión a base de datos MYSQL utilizando ADO.NET y envío automatizado
-                            de correos electrónicos mediante SMTP de Gmail.
-                        </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-csharp me-1">C#</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-net me-1">.NET 8</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">Sistema Administrativo</h5>
-                        <p class="mt-3 flex-grow-1">
-                            Plataforma integral para la gestión de usuarios, asignación de roles y generación de
-                            reportes detallados. Interfaz limpia construida con Bootstrap.
-                        </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-php me-1">PHP</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-bootstrap me-1">Bootstrap</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">Landing Page Corporativa</h5>
-                        <p class="mt-3 flex-grow-1">
-                            Sitio web corporativo moderno, altamente optimizado para dispositivos móviles, enfocado en
-                            la conversión y presentación de servicios.
-                        </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-html me-1">HTML5</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-css me-1">CSS3</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-js">JS Vanilla</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
         <!-- CONOCIMIENTOS -->
-        <section id="skills" class="fade-in">
+        <section id="skills" class="fade-in section-with-bg">
+            <div class="bg-modern-container">
+                <div class="modern-pattern"></div>
+            </div>
+            <div class="container">
             <h2 class="section-title">Conocimientos</h2>
 
             <div class="row g-4">
@@ -267,11 +227,12 @@
                         <i class="fa-brands fa-android skill-icon"></i>
                         <h4 class="fw-bold mb-4">Android</h4>
                         <ul class="skills-list">
-                            <li>Kotlin & JAVA</li>
-                            <li>Jetpack Compose Básico</li>
-                            <li>Diseño XML</li>
+                            <li>Kotlin & Java</li>
+                            <li>Jetpack Compose</li>
+                            <li>Clean Architecture & Feature by Package</li>
+                            <li>Vistas UI con XML</li>
                             <li>Patrones MVVM / MVP</li>
-                            <li>Consumo APIs REST</li>
+                            <li>Integración de APIs RESTful</li>
                             <li>Publicación en Play Store</li>
                         </ul>
                     </div>
@@ -286,8 +247,8 @@
                             <li>PHP</li>
                             <li>C# .NET Core & Framework</li>
                             <li>Node.js Básico</li>
-                            <li>Diseño y consumo de APIs REST</li>
-                            <li>Arquitectura de Software</li>
+                            <li>Desarrollo de APIs RESTful</li>
+                            <li>Patrones de Diseño y Clean Architecture</li>
                         </ul>
                     </div>
                 </div>
@@ -299,7 +260,7 @@
                         <h4 class="fw-bold mb-4">Frontend</h4>
                         <ul class="skills-list">
                             <li>HTML5 & CSS3</li>
-                            <li>JavaScript Vanilla</li>
+                            <li>JavaScript (ES6+)</li>
                             <li>Bootstrap / MaterializeCSS</li>
                             <li>Diseño Responsivo</li>
                         </ul>
@@ -356,10 +317,75 @@
                     </div>
                 </div>
             </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="projects" class="fade-in section-with-bg">
+            <div class="bg-modern-container">
+                <div class="modern-pattern"></div>
+            </div>
+            <div class="container">
+            <h2 class="section-title">Proyectos Destacados</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">
+                            <a href="https://github.com/Jensosv/ado.net-mysql-connection"
+                                class="text-decoration-none text-gradient" target="_blank">Emisor de Correos Gmail</a>
+                        </h5>
+                        <p class="mt-3 flex-grow-1">
+                            Proyecto .NET Core 8. Conexión a base de datos MYSQL utilizando ADO.NET y envío automatizado
+                            de correos electrónicos mediante SMTP de Gmail.
+                        </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-csharp me-1">C#</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-net me-1">.NET 8</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">Sistema Administrativo</h5>
+                        <p class="mt-3 flex-grow-1">
+                            Plataforma integral para la gestión de usuarios, asignación de roles y generación de
+                            reportes detallados. Interfaz limpia construida con Bootstrap.
+                        </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-php me-1">PHP</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-bootstrap me-1">Bootstrap</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card accent-hover h-100 d-flex flex-column">
+                        <h5 class="fw-bold">Landing Page Corporativa</h5>
+                        <p class="mt-3 flex-grow-1">
+                            Sitio web corporativo moderno, altamente optimizado para dispositivos móviles, enfocado en
+                            la conversión y presentación de servicios.
+                        </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <span class="badge bg-secondary bg-opacity-25 tech-html me-1">HTML5</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-css me-1">CSS3</span>
+                            <span class="badge bg-secondary bg-opacity-25 tech-js">JS Vanilla</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
         </section>
 
         <!-- CONTACTO -->
-        <section id="contact" class="fade-in mb-5">
+        <section id="contact" class="fade-in section-with-bg mb-0 border-bottom-0">
+            <div class="bg-modern-container">
+                <div class="modern-pattern"></div>
+            </div>
+            <div class="container">
             <h2 class="section-title">Contáctame</h2>
 
             <div class="row g-5">
@@ -403,11 +429,11 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
-    </div>
 
     <!-- FOOTER -->
-    <footer class="py-4 mt-5" style="background: var(--glass-bg); border-top: 1px solid var(--border-color);">
+    <footer class="py-4" style="background: var(--glass-bg); border-top: 1px solid var(--border-color);">
         <div class="container text-center">
             <div class="d-flex justify-content-center gap-4 mb-3">
                 <a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" class="text-secondary hover-white transition"
