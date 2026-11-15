@@ -4,232 +4,611 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edwin Martínez - Portfolio</title>
+    <meta name="description"
+        content="Edwin Martínez - Desarrollador de Software con más de 6 años de experiencia especializado en Android (Jetpack Compose, Clean Architecture) y Backend (.NET Core, PHP, SQL).">
+    <meta name="author" content="Edwin Antonio Martínez Cortez">
+    <title>Edwin Martínez | Desarrollador de Software · Android & Backend</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <!-- Font Awesome -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
+    <!-- Custom Web-Glider Styles -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Theme Initialization (Anti-flicker) -->
     <script src="js/theme.js"></script>
 </head>
 
-<body class="">
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container-fluid px-4">
-            <div class="d-flex align-items-center gap-3">
-                <a class="navbar-brand rounded" href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" target="_blank">
-                    <i class="fa-brands fa-linkedin fa-2x"></i>
-                </a>
+<body>
+    <!-- TOP NAVBAR WITH INTEGRATED GLIDER MENU -->
+    <nav class="navbar navbar-expand-xl fixed-top">
+        <div class="container-fluid px-lg-4 px-3">
+            <!-- Brand Badge -->
+            <a class="brand-badge" href="#hero">
+                <span class="code-bracket">&lt;</span>Edwin<span class="text-gradient">.dev</span><span
+                    class="code-bracket">/&gt;</span>
+            </a>
 
-                <a class="navbar-brand rounded" href="https://github.com/Jensosv" target="_blank">
-                    <i class="fa-brands fa-github fa-2x"></i>
-                </a>
+            <!-- Availability Status Pill (Visible on large screens) -->
+            <div class="d-none d-xxl-flex align-items-center ms-3">
+                <span class="status-pill">
+                    <span class="status-dot-pulse"></span>
+                    Disponible para nuevos retos
+                </span>
             </div>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fa-solid fa-bars" id="menuIcon"></i>
-            </button>
+            <!-- Navbar Links Container (Integrated Rounded Green Glider Track) -->
+            <div class="collapse navbar-collapse justify-content-center" id="menu">
+                <div class="navbar-nav-glider my-2 my-xl-0" id="gliderTrack">
+                    <div class="glider-pill-indicator" id="gliderIndicator"></div>
+                    <a class="glider-tab-btn active" href="#hero" data-target="hero">
+                        <i class="fa-solid fa-house"></i> <span>Inicio</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#about" data-target="about">
+                        <i class="fa-solid fa-user"></i> <span>Sobre mí</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#work-experience" data-target="work-experience">
+                        <i class="fa-solid fa-briefcase"></i> <span>Experiencia</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#education" data-target="education">
+                        <i class="fa-solid fa-graduation-cap"></i> <span>Formación</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#skills" data-target="skills">
+                        <i class="fa-solid fa-code"></i> <span>Habilidades</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#projects" data-target="projects">
+                        <i class="fa-solid fa-folder-tree"></i> <span>Proyectos</span>
+                    </a>
+                    <a class="glider-tab-btn" href="#contact" data-target="contact">
+                        <i class="fa-solid fa-paper-plane"></i> <span>Contacto</span>
+                    </a>
+                </div>
 
+                <!-- Mobile Quick Actions in Drawer -->
+                <div class="d-flex d-xl-none align-items-center justify-content-center gap-3 pt-3 mt-2 border-top"
+                    style="border-color: var(--border-color) !important;">
+                    <a class="social-header-btn" href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" target="_blank"
+                        title="LinkedIn">
+                        <i class="fa-brands fa-linkedin fa-lg"></i>
+                    </a>
+                    <a class="social-header-btn" href="https://github.com/Jensosv" target="_blank" title="GitHub">
+                        <i class="fa-brands fa-github fa-lg"></i>
+                    </a>
+                    <a class="btn btn-sm btn-glider-secondary py-1 px-3"
+                        href="docs/CV_Edwin_Martinez_Desarrollador_Android.pdf" target="_blank" title="Ver CV en PDF">
+                        <i class="fa-solid fa-file-pdf me-1"></i> CV PDF
+                    </a>
+                </div>
+            </div>
 
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto gap-3">
-                    <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#work-experience">Experiencia</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Conocimientos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
-                </ul>
+            <!-- Right Header Actions (Theme Toggle, Social, PDF, Mobile Toggler) -->
+            <div class="d-flex align-items-center gap-2 ms-auto ms-xl-0 order-xl-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggleBtn" class="theme-toggle-header-btn" title="Alternar tema claro / oscuro"
+                    aria-label="Cambiar tema">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+
+                <!-- Desktop Social & PDF -->
+                <div class="d-none d-xl-flex align-items-center gap-2">
+                    <a class="social-header-btn" href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" target="_blank"
+                        title="LinkedIn">
+                        <i class="fa-brands fa-linkedin fa-lg"></i>
+                    </a>
+                    <a class="social-header-btn" href="https://github.com/Jensosv" target="_blank" title="GitHub">
+                        <i class="fa-brands fa-github fa-lg"></i>
+                    </a>
+                    <a class="btn btn-sm btn-glider-secondary py-1 px-3"
+                        href="docs/CV_Edwin_Martinez_Desarrollador_Android.pdf" target="_blank" title="Ver CV en PDF">
+                        <i class="fa-solid fa-file-pdf me-1"></i> CV PDF
+                    </a>
+                </div>
+
+                <!-- Mobile Toggler -->
+                <button class="navbar-toggler d-xl-none ms-1" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars" id="menuIcon"></i>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- HERO -->
+    <!-- HERO / EXECUTIVE PROFILE BANNER (Kickresume Glider Card) -->
     <section id="hero" class="hero-section">
-        <!-- Fondo minimalista animado -->
         <div class="bg-modern-container">
             <div class="modern-pattern"></div>
         </div>
 
-        <div class="hero-content fade-in">
-            <h1>
-                Hola, soy <span class="text-gradient">Edwin Martínez</span>
-            </h1>
+        <div class="container position-relative z-2">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="hero-profile-card fade-in visible">
+                        <div class="row align-items-center g-4">
+                            <!-- Left Column: Photo / Avatar (Desktop Left, Mobile Top) -->
+                            <div class="col-12 col-lg-4 col-xl-3 text-center">
+                                <div class="profile-avatar-container">
+                                    <img src="img/ed_martinez.jpeg" onerror="this.src='img/ed.jpeg'"
+                                        alt="Edwin Martínez" class="profile-avatar-img">
+                                    <span class="avatar-badge-exp"><i class="fa-solid fa-check me-1"></i>+6 AÑOS</span>
+                                </div>
+                            </div>
 
-            <h3>
-                Desarrollador <span id="typing-text" class="fw-semibold" style="color: var(--text-primary);"></span>
-                <span class="typing-cursor fw-bold">|</span>
-            </h3>
+                            <!-- Right Column: Greeting, Role, Bio & CTA (Desktop Right, Mobile Bottom) -->
+                            <div class="col-12 col-lg-8 col-xl-9 text-center text-lg-start">
+                                <!-- Name & Headline -->
+                                <h1 class="hero-title mb-2">
+                                    Hola, soy <span class="text-gradient">Edwin Martínez</span>
+                                </h1>
+
+                                <h3 class="fs-4 fw-normal text-secondary mb-3">
+                                    Desarrollador <span id="typing-text" class="fw-bold"
+                                        style="color: var(--accent-primary);"></span>
+                                    <span class="typing-cursor fw-bold">|</span>
+                                </h3>
+
+                                <p class="fs-6 text-secondary mb-3" style="max-width: 780px;">
+                                    Ingeniero técnico en software con más de 6 años de experiencia creando aplicaciones
+                                    móviles
+                                    nativas y backends escalables. Apasionado por <strong>Clean Architecture</strong>,
+                                    <strong>Jetpack Compose</strong> y flujos modernos acelerados con
+                                    <strong>IA</strong>.
+                                </p>
+
+                                <!-- Key Badges Meta -->
+                                <div
+                                    class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-1 mb-3">
+                                    <span class="hero-badge-meta">
+                                        <i class="fa-solid fa-location-dot"></i> El Salvador
+                                    </span>
+                                    <span class="hero-badge-meta">
+                                        <i class="fa-solid fa-laptop-house"></i> 100% Remoto
+                                    </span>
+                                    <span class="hero-badge-meta">
+                                        <i class="fa-solid fa-layer-group"></i> Clean Architecture
+                                    </span>
+                                    <span class="hero-badge-meta">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Claude Code & Antigravity
+                                    </span>
+                                </div>
+
+                                <!-- CTA Actions -->
+                                <div
+                                    class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 pt-1">
+                                    <a href="#contact" class="btn-glider-primary">
+                                        <i class="fa-solid fa-paper-plane"></i> Contáctame
+                                    </a>
+                                    <a href="docs/CV_Edwin_Martinez_Desarrollador_Android.pdf" target="_blank"
+                                        class="btn-glider-secondary">
+                                        <i class="fa-solid fa-file-pdf"></i> Ver CV en PDF
+                                    </a>
+                                    <button onclick="copyEmailToClipboard()" class="btn-glider-secondary">
+                                        <i class="fa-regular fa-copy"></i> Copiar Correo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Web-Glider Highlight Stats -->
+                        <div class="hero-stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-number text-gradient">+6</div>
+                                <p class="stat-label">Años de Trayectoria</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number text-gradient">10+</div>
+                                <p class="stat-label">Proyectos & Entregables</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number text-gradient">100%</div>
+                                <p class="stat-label">Clean Arch & Compose</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number text-gradient">AI+</div>
+                                <p class="stat-label">Flujo de Desarrollo Ágil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <a href="#about" class="scroll-down">
-            <i class="fa-solid fa-chevron-down"></i>
-        </a>
     </section>
 
-    <!-- CONTENEDOR PRINCIPAL - REMOVIDO PARA SECCIONES FULL-WIDTH -->
-
-        <!-- SOBRE MÍ -->
-        <section id="about" class="fade-in section-with-bg">
-            <div class="bg-modern-container">
-                <div class="modern-pattern"></div>
+    <!-- SECTION: SOBRE MÍ -->
+    <section id="about" class="fade-in section-with-bg">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-user"></i> Perfil Profesional</span>
+                <h2 class="section-title d-block">Sobre mí</h2>
             </div>
-            <div class="container">
-            <h2 class="section-title">Sobre mí</h2>
 
             <div class="row align-items-stretch g-4">
-                <!-- Primera parte del texto -->
-                <div class="col-lg-4 order-2 order-lg-1">
-                    <div class="glass-card h-100 d-flex flex-column justify-content-center">
-                        <p class="fs-5 mb-4">
-                            Soy un <strong>Desarrollador de Software</strong>
-                            con más de 6 años de experiencia construyendo soluciones tecnológicas escalables.
-                        </p>
-                        <p class="mb-0">
-                            Me especializo en la creación de <strong>Aplicaciones Android</strong> y el <strong>Desarrollo Backend</strong>. 
-                            Cuento con experiencia en análisis de requerimientos e integración de servicios, priorizando siempre el rendimiento y la calidad del código.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Imagen al centro -->
-                <div class="col-lg-4 text-center order-1 order-lg-2 d-flex align-items-center justify-content-center">
-                    <img src="img/ed.jpeg" alt="Edwin Antonio Martínez Cortez" class="img-fluid profile-img shadow-lg w-100"
-                        style="max-height: 400px; object-fit: cover;" />
-                </div>
-
-                <!-- Segunda parte del texto -->
-                <div class="col-lg-4 order-3 order-lg-3">
-                    <div class="glass-card h-100 d-flex flex-column justify-content-center">
-                        <p class="mb-4">
-                            Como parte de mi adaptación a la rápida evolución tecnológica, integro activamente
-                            <strong>Inteligencia Artificial</strong> en mi día a día utilizando <strong>Claude Code</strong> (CLI) y
-                            <strong>Antigravity IDE</strong> para optimizar mi flujo de trabajo.
-                        </p>
-                        <p class="mb-0">
-                            Soy una persona responsable, autodidacta y orientada a resultados. Estoy abierto a nuevos retos que me permitan aportar valor y generar soluciones que marquen la diferencia.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-
-        <!-- EXPERIENCIA Y ESTUDIO -->
-        <section id="work-experience" class="fade-in section-with-bg">
-            <div class="bg-modern-container">
-                <div class="modern-pattern"></div>
-            </div>
-            <div class="container">
-            <div class="row g-4">
-                <!-- Experiencia -->
-                <div class="col-lg-6">
-                    <h2 class="section-title">Experiencia Laboral</h2>
-
-                    <div class="timeline">
-                        <!-- Item 1 -->
-                        <div class="timeline-item timeline-globalpay">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Feb 2023 - Actualidad | En remoto</span>
-                                <h4 class="fw-bold mb-1">Desarrollador Android</h4>
-                                <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
-                                <p class="mb-0">
-                                    Migración de aplicaciones legacy en XML a Jetpack Compose, implementando Clean Architecture y Feature by Package.
-                                    Liderando la transición técnica con una aplicación completamente migrada y otras en proceso. Mantenimiento, 
-                                    desarrollo de nuevas funcionalidades, consumo de APIs y publicación en Play Store.
-                                    <br><br>
-                                    Creación de Apps de consola en .NET Core con C# e integraciones en sitios WordPress.
-                                </p>
+                <!-- Tarjeta 1: Especialización -->
+                <div class="col-lg-4">
+                    <div class="glass-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="card-icon-badge mb-0">
+                                    <i class="fa-solid fa-code-commit"></i>
+                                </div>
+                                <h4 class="fw-bold mb-0 fs-5">Especialista Móvil & Backend</h4>
                             </div>
+                            <p class="mb-3">
+                                Cuento con más de <strong>6 años de experiencia</strong> diseñando e implementando
+                                soluciones tecnológicas robustas y escalables.
+                            </p>
+                            <p class="mb-0">
+                                Mi núcleo técnico reside en el desarrollo de <strong>Aplicaciones Android
+                                    Nativo</strong> (Kotlin, Jetpack Compose) y la construcción de <strong>Servicios
+                                    Backend</strong> de alto rendimiento con <strong>.NET (.NET Core & .NET
+                                    Framework)</strong> y PHP.
+                            </p>
                         </div>
-
-                        <!-- Item 2 -->
-                        <div class="timeline-item timeline-globalpay">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Ene 2022 - Ene 2023 | En remoto</span>
-                                <h4 class="fw-bold mb-1">Desarrollador Backend</h4>
-                                <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
-                                <p class="mb-0">
-                                    Integraciones backend en sistemas existentes, desarrollo de APIs REST y creación de
-                                    nuevas funcionalidades. Modificación de sitios web ASP.NET y HTML con validaciones
-                                    jQuery y JavaScript.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Item 3 -->
-                        <div class="timeline-item timeline-carossi">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Nov 2019 - Dic 2021 | Híbrido</span>
-                                <h4 class="fw-bold mb-1">Analista Programador</h4>
-                                <h6 class="text-gradient fw-bold mb-3">Filtros Carossi S.A. de C.V.</h6>
-                                <p class="mb-0">
-                                    Desarrollo de software en PHP (Laravel y CodeIgniter 3). Frontend con Bootstrap y
-                                    Material Design. Funcionalidades en Google Maps con JavaScript e integración de
-                                    servicios AWS (CodeCommit, S3).
-                                </p>
-                            </div>
+                        <div class="pt-3 mt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <small class="text-secondary fw-semibold"><i
+                                    class="fa-solid fa-circle-check text-success me-1"></i> Orientado a código
+                                mantenible</small>
                         </div>
                     </div>
                 </div>
 
-                <!-- Estudio -->
-                <div class="col-lg-6">
-                    <h2 class="section-title">Formación Académica</h2>
+                <!-- Tarjeta 2: Flujo con Inteligencia Artificial -->
+                <div class="col-lg-4">
+                    <div class="glass-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="card-icon-badge mb-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <h4 class="fw-bold mb-0 fs-5">Desarrollo Acelerado con IA</h4>
+                            </div>
+                            <p class="mb-3">
+                                En constante sintonía con la evolución tecnológica, integro herramientas de IA de última
+                                generación en mi flujo diario.
+                            </p>
+                            <p class="mb-0">
+                                Utilizo de manera avanzada <strong>Claude Code (CLI)</strong> y
+                                <strong>Antigravity</strong> para agilizar la arquitectura, depuración profunda, pruebas
+                                y entrega
+                                ágil de software de calidad premium.
+                            </p>
+                        </div>
+                        <div class="pt-3 mt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <small class="text-secondary fw-semibold"><i class="fa-solid fa-bolt text-warning me-1"></i>
+                                Máxima eficiencia y productividad</small>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Tarjeta 3: Metodología y Filosofía -->
+                <div class="col-lg-4">
+                    <div class="glass-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="card-icon-badge mb-0">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <h4 class="fw-bold mb-0 fs-5">Filosofía & Autonomía</h4>
+                            </div>
+                            <p class="mb-3">
+                                De perfil <strong>autodidacta</strong> y proactivo, he aprendido y consolidado gran
+                                parte de mi especialización —incluyendo el desarrollo Android nativo y tecnologías
+                                emergentes— por iniciativa propia mediante investigación continua y práctica constante.
+                            </p>
+                            <p class="mb-0">
+                                Combino esta rápida capacidad de aprendizaje autónomo con trabajo en equipo, mentalidad
+                                analítica y la adopción de estándares probados como <strong>Clean Architecture</strong>
+                                y <strong>Feature by Package</strong>.
+                            </p>
+                        </div>
+                        <div class="pt-3 mt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <small class="text-secondary fw-semibold"><i class="fa-solid fa-brain text-info me-1"></i>
+                                Perfil autodidacta y colaborativo</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila de destacados rápidos -->
+            <div class="glass-card mt-4 p-4 text-center">
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+                    <span class="tech-badge"><i class="fa-brands fa-android text-success me-1"></i> Jetpack
+                        Compose</span>
+                    <span class="tech-badge"><i class="fa-solid fa-layer-group text-info me-1"></i> Clean
+                        Architecture</span>
+                    <span class="tech-badge"><i class="fa-solid fa-diagram-project text-warning me-1"></i> Feature by
+                        Package</span>
+                    <span class="tech-badge"><i class="fa-brands fa-microsoft text-primary me-1"></i> C# .NET (Core &
+                        Framework)</span>
+                    <span class="tech-badge"><i class="fa-solid fa-bolt text-warning me-1"></i> Dapper & ADO.NET</span>
+                    <span class="tech-badge"><i class="fa-brands fa-php text-primary me-1"></i> PHP & Laravel</span>
+                    <span class="tech-badge"><i class="fa-solid fa-database text-danger me-1"></i> SQL Server &
+                        MySQL</span>
+                    <span class="tech-badge"><i class="fa-brands fa-git-alt text-danger me-1"></i> Git Flow</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: EXPERIENCIA LABORAL -->
+    <section id="work-experience" class="fade-in section-with-bg">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Trayectoria Profesional</span>
+                <h2 class="section-title d-block">Experiencia Laboral</h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Experiencia 1: GlobalPay Android -->
+                <div class="timeline-item timeline-globalpay">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-meta">
+                            <span class="timeline-date"><i class="fa-regular fa-calendar me-1"></i> Feb 2023 -
+                                Actualidad</span>
+                            <span class="timeline-modality"><i class="fa-solid fa-house-laptop me-1"></i> En
+                                remoto</span>
+                        </div>
+                        <h4 class="fw-bold mb-1">Desarrollador Android</h4>
+                        <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
+
+                        <p class="mb-3">
+                            Liderando la evolución tecnológica móvil de la empresa, impulsando la adopción de estándares
+                            modernos y prácticas de desarrollo ágil.
+                        </p>
+
+                        <ul class="timeline-bullet-list">
+                            <li>
+                                <strong>Migración arquitectónica completa:</strong> Transición de aplicaciones legacy
+                                basadas en XML hacia <strong>Jetpack Compose</strong>, implementando <strong>Clean
+                                    Architecture</strong> y organización <strong>Feature by Package</strong>.
+                            </li>
+                            <li>
+                                <strong>Hito de entrega:</strong> 1 aplicación móvil migrada al 100% en producción y
+                                proyectos paralelos en evolución activa.
+                            </li>
+                            <li>
+                                <strong>Ciclo de vida completo:</strong> Mantenimiento continuo, desarrollo de nuevos
+                                módulos, consumo e integración de APIs RESTful y publicación en Google Play Store.
+                            </li>
+                            <li>
+                                <strong>Soluciones complementarias & Colaboración Backend:</strong> Colaboración activa
+                                en integraciones de API mediante la creación de endpoints y desarrollo de <em>stored
+                                    procedures</em> en base de datos para soportar los nuevos requerimientos móviles
+                                (aprovechando mi trayectoria previa como desarrollador backend en la empresa), además de
+                                la construcción de herramientas en <strong>.NET Core (C#)</strong> e integraciones en
+                                sitios WordPress.
+                            </li>
+                        </ul>
+
+                        <div class="project-tech-stack mt-4">
+                            <span class="tech-badge tech-android">Kotlin</span>
+                            <span class="tech-badge">Jetpack Compose</span>
+                            <span class="tech-badge">Clean Architecture</span>
+                            <span class="tech-badge">APIs & Endpoints</span>
+                            <span class="tech-badge">Stored Procedures</span>
+                            <span class="tech-badge tech-csharp">C#</span>
+                            <span class="tech-badge tech-net">.NET Core</span>
+                            <span class="tech-badge tech-wordpress">WordPress</span>
+                            <span class="tech-badge">Google Play</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 2: GlobalPay Backend -->
+                <div class="timeline-item timeline-globalpay">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-meta">
+                            <span class="timeline-date"><i class="fa-regular fa-calendar me-1"></i> Ene 2022 - Ene
+                                2023</span>
+                            <span class="timeline-modality"><i class="fa-solid fa-house-laptop me-1"></i> En
+                                remoto</span>
+                        </div>
+                        <h4 class="fw-bold mb-1">Desarrollador Backend</h4>
+                        <h6 class="text-gradient fw-bold mb-3">GlobalPay Solutions</h6>
+
+                        <p class="mb-3">
+                            Responsable de la integración de servicios, mantenimiento de plataformas backend y
+                            optimización de flujos de datos.
+                        </p>
+
+                        <ul class="timeline-bullet-list">
+                            <li>
+                                Integración backend de nuevos requerimientos y módulos sobre sistemas transaccionales
+                                existentes.
+                            </li>
+                            <li>
+                                Diseño y desarrollo de endpoints y APIs RESTful garantizando integridad y seguridad en
+                                el manejo de datos.
+                            </li>
+                            <li>
+                                Modificación y soporte a plataformas web construidas en ASP.NET y HTML, implementando
+                                validaciones dinámicas con jQuery y JavaScript.
+                            </li>
+                        </ul>
+
+                        <div class="project-tech-stack mt-4">
+                            <span class="tech-badge tech-csharp">C#</span>
+                            <span class="tech-badge tech-net">ASP.NET</span>
+                            <span class="tech-badge">APIs REST</span>
+                            <span class="tech-badge tech-js">JavaScript & jQuery</span>
+                            <span class="tech-badge tech-mysql">Bases de Datos SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 3: Filtros Carossi -->
+                <div class="timeline-item timeline-carossi">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-meta">
+                            <span class="timeline-date"><i class="fa-regular fa-calendar me-1"></i> Nov 2019 - Dic
+                                2021</span>
+                            <span class="timeline-modality"><i class="fa-solid fa-building me-1"></i> Híbrido</span>
+                        </div>
+                        <h4 class="fw-bold mb-1">Analista Programador</h4>
+                        <h6 class="text-gradient fw-bold mb-3">Filtros Carossi S.A. de C.V.</h6>
+
+                        <p class="mb-3">
+                            Desarrollo integral de plataformas de gestión interna, trazabilidad logística y servicios
+                            empresariales.
+                        </p>
+
+                        <ul class="timeline-bullet-list">
+                            <li>
+                                Desarrollo de software empresarial en PHP utilizando los frameworks
+                                <strong>Laravel</strong> y <strong>CodeIgniter 3</strong>.
+                            </li>
+                            <li>
+                                Diseño de interfaces interactivas y responsivas con <strong>Bootstrap</strong>,
+                                <strong>Materialize CSS</strong> y lineamientos de Material
+                                Design.
+                            </li>
+                            <li>
+                                Implementación de soluciones cartográficas avanzadas y geolocalización mediante la API
+                                de Google Maps con JavaScript.
+                            </li>
+                            <li>
+                                Integración de infraestructura en la nube con Amazon Web Services (AWS CodeCommit y AWS
+                                S3).
+                            </li>
+                        </ul>
+
+                        <div class="project-tech-stack mt-4">
+                            <span class="tech-badge tech-php">PHP (Laravel & CodeIgniter)</span>
+                            <span class="tech-badge tech-bootstrap">Bootstrap</span>
+                            <span class="tech-badge tech-materialize">Materialize CSS</span>
+                            <span class="tech-badge tech-js">Google Maps API</span>
+                            <span class="tech-badge color-aws">AWS (S3 & CodeCommit)</span>
+                            <span class="tech-badge tech-mysql">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FORMACIÓN ACADÉMICA -->
+    <section id="education" class="fade-in section-with-bg">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Estudios & Certificaciones</span>
+                <h2 class="section-title d-block">Formación Académica</h2>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
                     <div class="timeline">
                         <div class="timeline-item timeline-esfe">
                             <div class="timeline-dot"></div>
                             <div class="timeline-content">
-                                <span class="timeline-date">Ene 2017 - Dic 2018</span>
-                                <h4 class="fw-bold mb-1">Técnico Ing. en Desarrollo de Software</h4>
-                                <h6 class="text-gradient fw-bold mb-3">Escuela Superior Franciscana Especializada</h6>
-                                <p class="mb-0">
-                                    Sonzacate, Sonsonate, El Salvador.<br><br>
-                                    Estudio enfocado en planeación de proyectos, fases de desarrollo de software,
-                                    desarrollo web y creación de APIs. Administración y diseño de bases de datos
-                                    relacionales usando MS SQL Server y MySQL.
+                                <div class="timeline-header-meta">
+                                    <span class="timeline-date"><i class="fa-regular fa-calendar me-1"></i> Ene 2017 -
+                                        Dic 2018</span>
+                                    <span class="timeline-modality"><i class="fa-solid fa-location-dot me-1"></i>
+                                        Sonsonate, El Salvador</span>
+                                </div>
+                                <h4 class="fw-bold mb-1">Técnico en Ingeniería en Desarrollo de Software</h4>
+                                <h6 class="text-gradient fw-bold mb-3">Escuela Superior Franciscana Especializada (ESFE)
+                                </h6>
+
+                                <p class="mb-3">
+                                    Formación técnica intensiva centrada en la ingeniería de software aplicada,
+                                    metodologías de desarrollo, ciclo de vida del software y arquitectura de bases de
+                                    datos.
                                 </p>
+
+                                <div class="row g-3 mt-1">
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded"
+                                            style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <h6 class="fw-bold mb-2 text-primary"><i
+                                                    class="fa-solid fa-diagram-project me-2"></i>Desarrollo & APIs</h6>
+                                            <p class="small text-secondary mb-0">Planeación de proyectos de software,
+                                                desarrollo web y móvil, consumo y creación de APIs RESTful.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded"
+                                            style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <h6 class="fw-bold mb-2 text-success"><i
+                                                    class="fa-solid fa-database me-2"></i>Bases de Datos</h6>
+                                            <p class="small text-secondary mb-0">Modelado, normalización y
+                                                administración de bases de datos relacionales en MS SQL Server y MySQL.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-tech-stack mt-4">
+                                    <span class="tech-badge">Ingeniería de Software</span>
+                                    <span class="tech-badge">Bases de Datos Relacionales</span>
+                                    <span class="tech-badge">POO</span>
+                                    <span class="tech-badge">APIs RESTful</span>
+                                    <span class="tech-badge">Arquitectura de Software</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- SECTION: HABILIDADES Y TECNOLOGÍAS (Glider Interactive Filter) -->
+    <section id="skills" class="fade-in section-with-bg">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header text-center text-md-start">
+                <span class="section-tag"><i class="fa-solid fa-code"></i> Competencias Técnicas</span>
+                <h2 class="section-title d-block">Habilidades & Tecnologías</h2>
             </div>
-        </section>
 
-        <!-- CONOCIMIENTOS -->
-        <section id="skills" class="fade-in section-with-bg">
-            <div class="bg-modern-container">
-                <div class="modern-pattern"></div>
+            <!-- Glider Category Filter Pills -->
+            <div class="skills-filter-nav">
+                <button class="skill-filter-btn active" data-filter="all">Todas</button>
+                <button class="skill-filter-btn" data-filter="android"><i class="fa-brands fa-android me-1"></i>
+                    Android</button>
+                <button class="skill-filter-btn" data-filter="backend"><i class="fa-solid fa-server me-1"></i>
+                    Backend</button>
+                <button class="skill-filter-btn" data-filter="frontend"><i class="fa-solid fa-laptop-code me-1"></i>
+                    Frontend</button>
+                <button class="skill-filter-btn" data-filter="tools"><i class="fa-solid fa-screwdriver-wrench me-1"></i>
+                    Herramientas & IA</button>
             </div>
-            <div class="container">
-            <h2 class="section-title">Conocimientos</h2>
 
-            <div class="row g-4">
-
-                <!-- Android -->
-                <div class="col-md-4">
-                    <div class="glass-card accent-hover">
-                        <i class="fa-brands fa-android skill-icon"></i>
-                        <h4 class="fw-bold mb-4">Android</h4>
+            <div class="row g-4" id="skillsContainer">
+                <!-- Android Card -->
+                <div class="col-md-4 skill-card-item" data-category="android">
+                    <div class="glass-card">
+                        <i class="fa-brands fa-android skill-icon text-success"></i>
+                        <h4 class="fw-bold mb-3">Android Móvil</h4>
                         <ul class="skills-list">
                             <li>Kotlin & Java</li>
                             <li>Jetpack Compose</li>
-                            <li>Clean Architecture & Feature by Package</li>
+                            <li>Clean Architecture</li>
+                            <li>Feature by Package</li>
                             <li>Vistas UI con XML</li>
                             <li>Patrones MVVM / MVP</li>
                             <li>Integración de APIs RESTful</li>
@@ -238,39 +617,49 @@
                     </div>
                 </div>
 
-                <!-- Backend -->
-                <div class="col-md-4">
-                    <div class="glass-card accent-hover">
-                        <i class="fa-solid fa-server skill-icon"></i>
-                        <h4 class="fw-bold mb-4">Backend</h4>
-                        <ul class="skills-list">
-                            <li>PHP</li>
-                            <li>C# .NET Core & Framework</li>
-                            <li>Node.js Básico</li>
-                            <li>Desarrollo de APIs RESTful</li>
-                            <li>Patrones de Diseño y Clean Architecture</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Frontend -->
-                <div class="col-md-4">
-                    <div class="glass-card accent-hover">
-                        <i class="fa-solid fa-laptop-code skill-icon"></i>
-                        <h4 class="fw-bold mb-4">Frontend</h4>
-                        <ul class="skills-list">
-                            <li>HTML5 & CSS3</li>
-                            <li>JavaScript (ES6+)</li>
-                            <li>Bootstrap / MaterializeCSS</li>
-                            <li>Diseño Responsivo</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Herramientas -->
-                <div class="col-12 mt-4">
+                <!-- Backend Card -->
+                <div class="col-md-4 skill-card-item" data-category="backend">
                     <div class="glass-card">
-                        <h4 class="fw-bold text-center mb-3">Herramientas y Tecnologías</h4>
+                        <i class="fa-solid fa-server skill-icon text-info"></i>
+                        <h4 class="fw-bold mb-3">Backend & APIs</h4>
+                        <ul class="skills-list">
+                            <li>C# (.NET Core & .NET Framework)</li>
+                            <li>Dapper & ADO.NET (Acceso a Datos)</li>
+                            <li>PHP (Laravel & CodeIgniter)</li>
+                            <li>Desarrollo de APIs RESTful</li>
+                            <li>SQL Server & MySQL (Stored Procedures)</li>
+                            <li>Node.js (Fundamentos)</li>
+                            <li>Patrones de Diseño y Clean Code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Frontend Card -->
+                <div class="col-md-4 skill-card-item" data-category="frontend">
+                    <div class="glass-card">
+                        <i class="fa-solid fa-laptop-code skill-icon text-warning"></i>
+                        <h4 class="fw-bold mb-3">Frontend Web</h4>
+                        <ul class="skills-list">
+                            <li>HTML5 & CSS3 Moderno</li>
+                            <li>JavaScript (ES6+) & TypeScript Básico</li>
+                            <li>Bootstrap & Materialize CSS</li>
+                            <li>Diseño Responsivo / Mobile-First</li>
+                            <li>Consumo de APIs con Fetch/Axios</li>
+                            <li>Integraciones WordPress</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tools & AI Grid (Full width) -->
+                <div class="col-12 skill-card-item" data-category="tools">
+                    <div class="glass-card">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+                            <h4 class="fw-bold mb-0">Ecosistema de Herramientas e IA</h4>
+                            <span class="badge bg-secondary bg-opacity-25 code-font">Herramientas en Producción</span>
+                        </div>
+                        <p class="text-secondary small mb-4">Tecnologías e inteligencias artificiales que potencian mi
+                            flujo diario de trabajo:</p>
+
                         <div class="tools-grid">
                             <div class="tool-item">
                                 <i class="fa-brands fa-linux color-linux"></i>
@@ -284,14 +673,13 @@
                                 <i class="fa-brands fa-github color-github"></i>
                                 <p>GitHub</p>
                             </div>
-
                             <div class="tool-item">
                                 <i class="fa-solid fa-terminal color-claude"></i>
                                 <p>Claude Code</p>
                             </div>
                             <div class="tool-item">
                                 <i class="fa-solid fa-wand-magic-sparkles color-antigravity"></i>
-                                <p>Antigravity IDE</p>
+                                <p>Antigravity</p>
                             </div>
                             <div class="tool-item">
                                 <i class="fa-brands fa-android color-android"></i>
@@ -311,152 +699,391 @@
                             </div>
                             <div class="tool-item">
                                 <i class="fa-brands fa-wordpress color-wordpress"></i>
-                                <p>Wordpress</p>
+                                <p>WordPress</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- PROYECTOS -->
-        <section id="projects" class="fade-in section-with-bg">
-            <div class="bg-modern-container">
-                <div class="modern-pattern"></div>
+    <!-- SECTION: PROYECTOS DESTACADOS -->
+    <section id="projects" class="fade-in section-with-bg">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-folder-tree"></i> Casos & Entregables</span>
+                <h2 class="section-title d-block">Proyectos Destacados</h2>
             </div>
-            <div class="container">
-            <h2 class="section-title">Proyectos Destacados</h2>
 
             <div class="row g-4">
+                <!-- Proyecto 1: Emisor de Correos Gmail -->
                 <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">
+                    <div class="glass-card project-card">
+                        <div class="project-header-badge">
+                            <div class="project-icon-box">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <a href="https://github.com/Jensosv/ado.net-mysql-connection" class="project-link-btn"
+                                target="_blank" title="Ver código en GitHub">
+                                <span>Ver Repo</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h5 class="fw-bold mb-2">
                             <a href="https://github.com/Jensosv/ado.net-mysql-connection"
-                                class="text-decoration-none text-gradient" target="_blank">Emisor de Correos Gmail</a>
+                                class="text-decoration-none text-gradient" target="_blank">
+                                Emisor de Correos Gmail
+                            </a>
                         </h5>
-                        <p class="mt-3 flex-grow-1">
-                            Proyecto .NET Core 8. Conexión a base de datos MYSQL utilizando ADO.NET y envío automatizado
-                            de correos electrónicos mediante SMTP de Gmail.
+                        <p class="mt-2 text-secondary flex-grow-1">
+                            Solución backend construida en .NET Core. Implementa conexión a base de datos MySQL con
+                            arquitectura ADO.NET pura y automatización de despacho de notificaciones vía SMTP seguro de
+                            Gmail.
                         </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-csharp me-1">C#</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-net me-1">.NET 8</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+                        <div class="project-tech-stack">
+                            <span class="tech-badge tech-csharp">C#</span>
+                            <span class="tech-badge tech-net">.NET Core</span>
+                            <span class="tech-badge tech-mysql">MySQL</span>
+                            <span class="tech-badge">ADO.NET</span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Proyecto 2: Sistema Administrativo para Tienda Online -->
                 <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">Sistema Administrativo</h5>
-                        <p class="mt-3 flex-grow-1">
-                            Plataforma integral para la gestión de usuarios, asignación de roles y generación de
-                            reportes detallados. Interfaz limpia construida con Bootstrap.
+                    <div class="glass-card project-card">
+                        <!-- Preview Thumbnail -->
+                        <div class="project-img-preview" data-bs-toggle="modal" data-bs-target="#adminProductsModal"
+                            role="button" title="Clic para ver capturas del sistema">
+                            <img src="img/admin_products_system/panel_admin.png"
+                                alt="Sistema Administrativo para Tienda Online" class="img-fluid">
+                            <span class="project-img-overlay-badge"><i class="fa-solid fa-images me-1"></i> 4
+                                Capturas</span>
+                        </div>
+
+                        <div class="project-header-badge">
+                            <div class="project-icon-box">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <span
+                                class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 code-font py-1 px-2"
+                                title="Código privado propiedad de la empresa">
+                                <i class="fa-solid fa-lock me-1"></i> Proyecto Privado
+                            </span>
+                        </div>
+
+                        <h5 class="fw-bold mb-2">
+                            <a href="admin-products-system.html" class="text-decoration-none text-gradient">
+                                Sistema Administrativo para Tienda Online
+                            </a>
+                        </h5>
+
+                        <p class="mt-2 text-secondary flex-grow-1">
+                            Plataforma integral para gestión de usuarios empresariales, control de acceso basado en
+                            roles (RBAC), auditoría y generación de reportes operativos con interfaz optimizada. Permite
+                            además la administración centralizada del catálogo de productos, control de inventario en
+                            tiempo real y gestión modular del negocio.
                         </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-php me-1">PHP</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-bootstrap me-1">Bootstrap</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-mysql">MySQL</span>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 my-2">
+                            <a href="admin-products-system.html" class="btn btn-sm btn-glider-primary py-1 px-3">
+                                <i class="fa-solid fa-file-lines me-1"></i> Caso de Estudio
+                            </a>
+                            <button class="btn btn-sm btn-glider-secondary py-1 px-3" data-bs-toggle="modal"
+                                data-bs-target="#adminProductsModal">
+                                <i class="fa-solid fa-images me-1"></i> Capturas
+                            </button>
+                        </div>
+
+                        <div class="project-tech-stack">
+                            <span class="tech-badge tech-php">PHP</span>
+                            <span class="tech-badge tech-bootstrap">Bootstrap</span>
+                            <span class="tech-badge tech-mysql">MySQL</span>
+                            <span class="tech-badge">RBAC</span>
+                            <span class="tech-badge">Inventario</span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Proyecto 3: Landing Page Corporativa -->
                 <div class="col-md-6 col-lg-4">
-                    <div class="glass-card accent-hover h-100 d-flex flex-column">
-                        <h5 class="fw-bold">Landing Page Corporativa</h5>
-                        <p class="mt-3 flex-grow-1">
-                            Sitio web corporativo moderno, altamente optimizado para dispositivos móviles, enfocado en
-                            la conversión y presentación de servicios.
+                    <div class="glass-card project-card">
+                        <div class="project-header-badge">
+                            <div class="project-icon-box">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <span class="badge bg-secondary bg-opacity-25 code-font">Web App</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">Landing Page Corporativa</h5>
+                        <p class="mt-2 text-secondary flex-grow-1">
+                            Sitio web corporativo moderno con rendimiento sobresaliente en Core Web Vitals, diseño
+                            adaptativo mobile-first y arquitectura modular orientada a conversión de clientes.
                         </p>
-                        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-color) !important;">
-                            <span class="badge bg-secondary bg-opacity-25 tech-html me-1">HTML5</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-css me-1">CSS3</span>
-                            <span class="badge bg-secondary bg-opacity-25 tech-js">JS Vanilla</span>
+                        <div class="project-tech-stack">
+                            <span class="tech-badge tech-html">HTML5</span>
+                            <span class="tech-badge tech-css">CSS3</span>
+                            <span class="tech-badge tech-js">JavaScript Vanilla</span>
+                            <span class="tech-badge">Mobile First</span>
                         </div>
                     </div>
                 </div>
             </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- CONTACTO -->
-        <section id="contact" class="fade-in section-with-bg mb-0 border-bottom-0">
-            <div class="bg-modern-container">
-                <div class="modern-pattern"></div>
+    <!-- SECTION: CONTACTO (Glider Contact Hub) -->
+    <section id="contact" class="fade-in section-with-bg mb-0 border-bottom-0">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Comunicación Directa</span>
+                <h2 class="section-title d-block">Contáctame</h2>
             </div>
-            <div class="container">
-            <h2 class="section-title">Contáctame</h2>
 
-            <div class="row g-5">
+            <div class="row g-4 align-items-stretch">
+                <!-- Columna Izquierda: Información de contacto interactiva -->
                 <div class="col-lg-6">
-                    <div class="glass-card h-100">
-                        <h4 class="mb-4" style="color: var(--text-primary);">¿Hablamos?</h4>
-                        <p class="mb-5">
-                            Si tienes algún proyecto en mente, una oportunidad laboral, alguna pregunta o simplemente
-                            quieres saludar, no dudes en escribirme.
-                        </p>
+                    <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">¿Tienes una propuesta o proyecto?</h4>
+                            <p class="text-secondary mb-4">
+                                Estoy abierto a nuevas oportunidades de contratación, colaboraciones en desarrollo móvil
+                                Android, servicios backend o consultas técnicas. ¡Hablemos!
+                            </p>
 
-                        <div class="contact-info">
-                            <a href="mailto:eammartinez19@gmail.com" class="text-decoration-none">
-                                <div class="contact-item">
-                                    <i class="fa-solid fa-envelope"></i>
-                                    <span>eammartinez19@gmail.com</span>
-                                </div>
-                            </a>
-
-                            <a href="tel:+50369758576" class="text-decoration-none">
-                                <div class="contact-item">
-                                    <i class="fa-solid fa-mobile-screen"></i>
-                                    <span>(+503) 6975-8576</span>
-                                </div>
-                            </a>
-
+                            <!-- Correo con botón de copia -->
                             <div class="contact-item">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span>Apaneca, Ahuachapán, El Salvador</span>
+                                <div class="contact-item-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="contact-item-info">
+                                    <span class="contact-item-label">Correo Electrónico</span>
+                                    <a href="mailto:eammartinez19@gmail.com"
+                                        class="contact-item-value text-decoration-none">
+                                        eammartinez19@gmail.com
+                                    </a>
+                                </div>
+                                <button class="contact-copy-btn" onclick="copyEmailToClipboard()" title="Copiar correo">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <!-- Teléfono & WhatsApp Unificado con Botones de Acción -->
+                            <div class="contact-item">
+                                <div class="contact-item-icon text-success">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="contact-item-info">
+                                    <span class="contact-item-label">Teléfono & WhatsApp</span>
+                                    <span class="contact-item-value">(+503) 6975-8576</span>
+                                </div>
+                                <div class="contact-item-actions d-flex align-items-center gap-2">
+                                    <a href="https://wa.me/50369758576?text=Hola%20Edwin,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad"
+                                        target="_blank" class="contact-action-badge action-whatsapp"
+                                        title="Enviar WhatsApp">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                        <span class="d-none d-sm-inline">WhatsApp</span>
+                                    </a>
+                                    <a href="tel:+50369758576" class="contact-action-badge action-call"
+                                        title="Llamar directamente">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <span class="d-none d-sm-inline">Llamar</span>
+                                    </a>
+                                    <button class="contact-copy-btn" onclick="copyPhoneToClipboard()"
+                                        title="Copiar número">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Ubicación -->
+                            <div class="contact-item mb-0">
+                                <div class="contact-item-icon text-danger">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="contact-item-info">
+                                    <span class="contact-item-label">Ubicación</span>
+                                    <span class="contact-item-value">Apaneca, Ahuachapán, El Salvador</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Bottom Direct Action -->
+                        <div class="mt-4 pt-3 border-top" style="border-color: var(--border-color) !important;">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="small text-secondary"><i class="fa-solid fa-clock me-1"></i> Respuesta en
+                                    menos de 24 horas</span>
+                                <a href="mailto:eammartinez19@gmail.com"
+                                    class="btn btn-sm btn-glider-primary py-2 px-3">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Enviar Mensaje
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Columna Derecha: Mapa -->
                 <div class="col-lg-6">
-                    <div class="glass-card h-100 p-2 overflow-hidden">
+                    <div class="glass-card h-100 p-2 overflow-hidden d-flex flex-column">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15494.424191581842!2d-89.81032423286364!3d13.862670177206335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f62bc4dd3b16a35%3A0x56b4e32c32558b0a!2sApanhecat!5e0!3m2!1ses-419!2ssv!4v1658295771633!5m2!1ses-419!2ssv"
-                            width="100%" height="100%" style="border:0; min-height: 350px; border-radius: 12px;"
-                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            width="100%" height="100%" style="border:0; min-height: 380px; border-radius: 14px;"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa de Apaneca, El Salvador">
+                        </iframe>
                     </div>
                 </div>
             </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="py-4" style="background: var(--glass-bg); border-top: 1px solid var(--border-color);">
         <div class="container text-center">
             <div class="d-flex justify-content-center gap-4 mb-3">
-                <a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" class="text-secondary hover-white transition"
-                    target="_blank">
+                <a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" class="text-secondary text-decoration-none"
+                    target="_blank" title="LinkedIn">
                     <i class="fa-brands fa-linkedin fa-2x"></i>
                 </a>
-                <a href="https://github.com/Jensosv" class="text-secondary hover-white transition" target="_blank">
+                <a href="https://github.com/Jensosv" class="text-secondary text-decoration-none" target="_blank"
+                    title="GitHub">
                     <i class="fa-brands fa-github fa-2x"></i>
                 </a>
             </div>
-            <p class="text-secondary mb-0">© <span id="current-year"></span> Edwin Martínez. Todos los derechos
-                reservados.</p>
+            <p class="text-secondary mb-0 small">
+                © <span id="current-year">2026</span> Edwin Martínez.
+            </p>
         </div>
     </footer>
 
-    <!-- Theme Toggle Button Floating -->
-    <button id="themeToggleBtn" class="floating-theme-btn" title="Alternar modo claro/oscuro">
-        <i class="fa-solid fa-sun fa-xl" id="themeIcon"></i>
-    </button>
+    <!-- GLIDER FLOATING SECTION NAVIGATOR (Mobile Only) -->
+    <div class="glider-floating-nav d-flex d-md-none" id="gliderFloatingNav">
+        <button id="gliderFloatPrev" title="Sección anterior">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-sm-inline">Anterior</span>
+        </button>
+        <span class="glider-floating-status" id="gliderFloatStatus">Inicio (1/7)</span>
+        <button id="gliderFloatNext" title="Siguiente sección">
+            <span class="d-none d-sm-inline">Siguiente</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
 
-    <!-- Bootstrap JS -->
+    <!-- TOAST NOTIFICATION (Email Copied) -->
+    <div class="toast-feedback" id="copyToast" role="alert">
+        <i class="fa-solid fa-circle-check text-success fa-lg"></i>
+        <span>¡Correo copiado al portapapeles!</span>
+    </div>
+
+    <!-- MODAL GALERÍA: SISTEMA ADMINISTRATIVO TIENDA ONLINE -->
+    <div class="modal fade" id="adminProductsModal" tabindex="-1" aria-labelledby="adminProductsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-1" id="adminProductsModalLabel">
+                            <i class="fa-solid fa-store text-warning me-2"></i>Sistema Administrativo para Tienda Online
+                        </h5>
+                        <span
+                            class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 code-font">
+                            <i class="fa-solid fa-lock me-1"></i> Proyecto Privado / En Producción
+                        </span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="carouselAdminProducts" class="carousel slide" data-bs-ride="false">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselAdminProducts" data-bs-slide-to="0"
+                                class="active" aria-current="true" aria-label="Captura 1"></button>
+                            <button type="button" data-bs-target="#carouselAdminProducts" data-bs-slide-to="1"
+                                aria-label="Captura 2"></button>
+                            <button type="button" data-bs-target="#carouselAdminProducts" data-bs-slide-to="2"
+                                aria-label="Captura 3"></button>
+                            <button type="button" data-bs-target="#carouselAdminProducts" data-bs-slide-to="3"
+                                aria-label="Captura 4"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="img/admin_products_system/panel_admin.png" class="d-block w-100"
+                                    alt="Dashboard Principal"
+                                    style="max-height: 70vh; object-fit: contain; background: #000;">
+                                <div class="p-3 text-center" style="background: var(--bg-surface);">
+                                    <h6 class="fw-bold mb-1">1. Panel Administrativo Operativo</h6>
+                                    <p class="text-secondary small mb-0">Módulos de clientes, productos, categorias,
+                                        etc. Que permite acceso a gestionar los
+                                        clientes de la tienda, los produtos y categorias disponibles para la tienda.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/admin_products_system/panel_admin2.png" class="d-block w-100"
+                                    alt="Dashboard Operativo"
+                                    style="max-height: 70vh; object-fit: contain; background: #000;">
+                                <div class="p-3 text-center" style="background: var(--bg-surface);">
+                                    <h6 class="fw-bold mb-1">2. Panel Administrativo Operativo</h6>
+                                    <p class="text-secondary small mb-0">Módulos de tendencias, portadas, ofertas y
+                                        precios de envío. Permiten gestionar los
+                                        productos tendencias, portadas diseñadas con promociones, etc. Ofertas y precios
+                                        de envío que los usuarios ven en la tienda en linea.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/admin_products_system/list_prods.png" class="d-block w-100"
+                                    alt="Listado de Productos"
+                                    style="max-height: 70vh; object-fit: contain; background: #000;">
+                                <div class="p-3 text-center" style="background: var(--bg-surface);">
+                                    <h6 class="fw-bold mb-1">3. Catálogo y Control de Inventario</h6>
+                                    <p class="text-secondary small mb-0">Tabla dinámica con búsqueda, filtrado por
+                                        categorías, estado de existencias y acciones rápidas.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/admin_products_system/add_product.png" class="d-block w-100"
+                                    alt="Formulario de Agregar Producto"
+                                    style="max-height: 70vh; object-fit: contain; background: #000;">
+                                <div class="p-3 text-center" style="background: var(--bg-surface);">
+                                    <h6 class="fw-bold mb-1">4. Creación y Parametrización de Productos</h6>
+                                    <p class="text-secondary small mb-0">Formulario modal con validación de datos,
+                                        fijación de precios, stock inicial y carga multimedia.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAdminProducts"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselAdminProducts"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <span class="small text-secondary"><i class="fa-solid fa-shield-halved text-warning me-1"></i>
+                        Software comercial privado en producción</span>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-glider-secondary"
+                            data-bs-dismiss="modal">Cerrar</button>
+                        <a href="admin-products-system.html" class="btn btn-sm btn-glider-primary">
+                            <i class="fa-solid fa-file-lines me-1"></i> Ver Caso de Estudio Completo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Functions & Web-Glider Controller JS -->
     <script src="js/functions.js"></script>
 </body>
 

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CV Edwin Martínez</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 10mm 15mm 10mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1e293b;
+            background: #ffffff;
+            font-size: 8.8pt;
+            line-height: 1.35;
+        }
+
+        /* Header */
+        .cv-header {
+            margin-bottom: 8pt;
+        }
+
+        .name {
+            font-size: 20pt;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            margin-bottom: 3pt;
+        }
+
+        .contact-info {
+            font-size: 8.2pt;
+            color: #475569;
+            margin-bottom: 2pt;
+        }
+
+        .contact-links {
+            font-size: 8.2pt;
+        }
+
+        .contact-links a {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 10pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+            border-bottom: 1.5px solid #0284c7;
+            padding-bottom: 2pt;
+            margin-top: 7pt;
+            margin-bottom: 4pt;
+        }
+
+        /* Profile */
+        .profile-text {
+            color: #334155;
+            text-align: justify;
+            margin-bottom: 2pt;
+        }
+
+        /* Experience */
+        .job-item {
+            margin-bottom: 5pt;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2pt;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 9pt;
+            color: #0f172a;
+        }
+
+        .job-date {
+            font-weight: 600;
+            font-size: 8.5pt;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .bullet-list {
+            list-style-type: disc;
+            padding-left: 14pt;
+            margin: 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: 1.5pt;
+            color: #334155;
+        }
+
+        .bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Skills 4-column or 2x2 grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8pt;
+            margin-top: 4pt;
+        }
+
+        .skill-col h4 {
+            font-size: 8.8pt;
+            font-weight: 700;
+            color: #0284c7;
+            margin-bottom: 2pt;
+        }
+
+        .skill-col p {
+            font-size: 8.2pt;
+            color: #334155;
+            line-height: 1.3;
+        }
+
+        /* Education */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 3pt;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 8.8pt;
+            color: #0f172a;
+        }
+
+        .edu-inst {
+            font-weight: 400;
+            color: #475569;
+        }
+
+        .edu-date {
+            font-weight: 600;
+            font-size: 8.5pt;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="cv-header">
+        <h1 class="name">Edwin Antonio Martínez Cortez</h1>
+        <p class="contact-info">
+            Apaneca, Ahuachapán, El Salvador &nbsp;|&nbsp; +503 6975-8576 &nbsp;|&nbsp; eammartinez19@gmail.com
+        </p>
+        <p class="contact-links">
+            <a href="https://github.com/Jensosv" target="_blank">github.com/Jensosv</a> &nbsp;|&nbsp;
+            <a href="https://linkedin.com/in/edwinmart%C3%ADnez" target="_blank">linkedin.com/in/edwinmartínez</a>
+            &nbsp;|&nbsp;
+            <a href="https://jensosv.github.io" target="_blank">jensosv.github.io</a>
+        </p>
+    </header>
+
+    <section>
+        <h2 class="section-title">Perfil Profesional</h2>
+        <p class="profile-text">
+            Desarrollador de Software con más de 6 años de experiencia en el ciclo completo de desarrollo móvil
+            (Android) y backend. Experto en la modernización de aplicaciones legacy mediante la implementación de Clean
+            Architecture, Jetpack Compose y patrones MVVM. Enfocado en la optimización de procesos mediante IA asistida
+            y la entrega de soluciones escalables, robustas y centradas en el rendimiento.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="section-title">Experiencia Laboral</h2>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span class="job-title">Desarrollador Android (Remoto) — GlobalPay Solutions</span>
+                <span class="job-date">Feb. 2023 – Actualidad</span>
+            </div>
+            <ul class="bullet-list">
+                <li>Lidero el área de desarrollo Android, gestionando la migración crítica de aplicaciones legacy de
+                    Java/XML a Kotlin con Jetpack Compose y Clean Architecture (Feature by Package).</li>
+                <li>Optimizo el rendimiento de aplicaciones nativas y gestiono el ciclo de vida completo de despliegue
+                    en Google Play Store.</li>
+                <li>Colaboro en integraciones de API creando endpoints y stored procedures para los requerimientos
+                    móviles (aprovechando mi rol backend previo), además de herramientas en .NET Core (C#) y WordPress.
+                </li>
+            </ul>
+        </div>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span class="job-title">Desarrollador Backend (Remoto) — GlobalPay Solutions</span>
+                <span class="job-date">Ene. 2022 – Ene. 2023</span>
+            </div>
+            <ul class="bullet-list">
+                <li>Diseñé y desplegué APIs RESTful de alta disponibilidad para conectar sistemas heredados con
+                    plataformas modernas.</li>
+                <li>Mantuve y optimicé aplicaciones web empresariales utilizando ASP.NET, HTML5 y JavaScript.</li>
+            </ul>
+        </div>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span class="job-title">Analista Programador Junior — Filtros Carossi S.A. de C.V.</span>
+                <span class="job-date">Nov. 2019 – Dic. 2021</span>
+            </div>
+            <ul class="bullet-list">
+                <li>Desarrollé y mantuve herramientas internas utilizando PHP (Laravel/CodeIgniter) y bases de datos
+                    MySQL/MS SQL Server.</li>
+                <li>Implementé soluciones de frontend responsivo con Bootstrap y Material Design.</li>
+                <li>Desarrollé funcionalidades geoespaciales avanzadas utilizando la API de Google Maps con JavaScript.
+                </li>
+                <li>Integré servicios AWS (S3, CodeCommit) para la optimización de despliegues y almacenamiento.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Habilidades Técnicas</h2>
+        <div class="skills-grid">
+            <div class="skill-col">
+                <h4>Android</h4>
+                <p>Kotlin, Java, Jetpack Compose, MVVM/MVP, Clean Architecture, RESTful APIs, Git.</p>
+            </div>
+            <div class="skill-col">
+                <h4>Backend</h4>
+                <p>C# (.NET Core & .NET Framework), Dapper, ADO.NET, PHP (Laravel, CodeIgniter).</p>
+            </div>
+            <div class="skill-col">
+                <h4>Web & Cloud</h4>
+                <p>JavaScript, Google Maps API, HTML5, CSS3, Bootstrap, AWS.</p>
+            </div>
+            <div class="skill-col">
+                <h4>Herramientas & IA</h4>
+                <p>Claude Code (CLI), Antigravity, Android Studio, SQL Server, MySQL, WordPress.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Educación</h2>
+        <div class="education-item">
+            <div>
+                <span class="edu-title">Técnico en Ingeniería de Desarrollo de Software</span>
+                <span class="edu-inst"> — Escuela Superior Franciscana Especializada (ESFE)</span>
+            </div>
+            <span class="edu-date">2017 – 2018</span>
+        </div>
+    </section>
+
+</body>
+
+</html>
