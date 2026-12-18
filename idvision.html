@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Caso de estudio: IDVision, aplicación Android en Jetpack Compose, Clean Architecture, Hilt, Retrofit, CameraX y Azure AI Vision OCR desarrollada por Edwin Martínez.">
+    <meta name="author" content="Edwin Antonio Martínez Cortez">
+    <title>Caso de Estudio: IDVision · Escáner OCR Android | Edwin Martínez</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2300ff88'%3E%26lt;E/%26gt;%3C/text%3E%3C/svg%3E">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_SV">
+    <meta property="og:title" content="Caso de Estudio: IDVision · Escáner OCR Android | Edwin Martínez">
+    <meta property="og:description" content="App Android en Kotlin, Jetpack Compose, Clean Architecture, Hilt, Retrofit y CameraX para escanear documentos de identidad (frontal y reverso) con Azure AI Vision OCR.">
+    <meta property="og:url" content="https://jensosv.github.io/idvision.html">
+    <meta property="og:image" content="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_landscape.jpeg">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <!-- Custom Portfolio Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Theme Initialization -->
+    <script src="js/theme.js"></script>
+
+    <style>
+        .case-study-hero {
+            padding: 100px 0 40px 0;
+            background: radial-gradient(circle at 50% 20%, #172238 0%, var(--bg-color) 70%);
+        }
+
+        html.light-mode .case-study-hero,
+        body.light-mode .case-study-hero {
+            background: radial-gradient(circle at 50% 20%, #e0f2fe 0%, var(--bg-color) 70%);
+        }
+
+        .screenshot-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .screenshot-img-wrapper {
+            background: #0b0f19;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .screenshot-img-wrapper.portrait img {
+            max-height: 400px;
+            width: auto;
+            max-width: 100%;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .screenshot-img-wrapper.landscape img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .screenshot-card:hover .screenshot-img-wrapper img {
+            transform: scale(1.02);
+        }
+
+        .feature-item-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-item-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+        }
+
+        .arch-code-block {
+            background: #0b0f19;
+            color: #e2e8f0;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        body.light-mode .arch-code-block {
+            background: #151b2b;
+            color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TOP NAVBAR -->
+    <nav class="navbar navbar-expand-xl fixed-top">
+        <div class="container-fluid px-lg-4 px-3">
+            <!-- Brand Badge -->
+            <a class="brand-badge" href="index.html">
+                <span class="code-bracket">&lt;</span>Edwin<span class="text-gradient">.dev</span><span
+                    class="code-bracket">/&gt;</span>
+            </a>
+
+            <!-- Back Link in Header -->
+            <a href="index.html#projects"
+                class="btn btn-sm btn-glider-secondary d-none d-sm-inline-flex align-items-center ms-3">
+                <i class="fa-solid fa-arrow-left me-1"></i> Volver al Portafolio
+            </a>
+
+            <!-- Right Controls -->
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <a href="https://github.com/Jensosv/IDVision" class="btn btn-sm btn-glider-primary d-none d-md-inline-flex"
+                    target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github me-1"></i> Ver Repositorio
+                </a>
+                <button id="themeToggleBtn" class="theme-toggle-header-btn" title="Alternar tema claro / oscuro"
+                    aria-label="Cambiar tema">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CASE STUDY HERO -->
+    <section class="case-study-hero position-relative">
+        <div class="bg-modern-container">
+            <div class="modern-pattern"></div>
+        </div>
+
+        <div class="container position-relative z-2">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb code-font small">
+                    <li class="breadcrumb-item"><a href="index.html"
+                            class="text-decoration-none text-secondary">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#projects"
+                            class="text-decoration-none text-secondary">Proyectos</a></li>
+                    <li class="breadcrumb-item active text-gradient" aria-current="page">IDVision</li>
+                </ol>
+            </nav>
+
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="section-tag mb-2">
+                        <i class="fa-brands fa-android me-1"></i> Caso de Estudio · App Android Nativa
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        <span class="text-gradient">IDVision</span> · Escáner OCR de Documentos
+                    </h1>
+                    <p class="fs-5 text-secondary mb-4">
+                        Aplicación Android desarrollada con <strong>Jetpack Compose</strong> y <strong>Clean
+                            Architecture</strong> para escanear documentos de identidad (parte frontal y reverso) y
+                        extraer texto estructurado mediante OCR usando <strong>Azure AI Vision (Image Analysis
+                            API)</strong>.
+                    </p>
+
+                    <!-- Badges -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 code-font py-2 px-3">
+                            <i class="fa-brands fa-github me-1"></i> Repositorio Público
+                        </span>
+                        <span
+                            class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 code-font py-2 px-3">
+                            <i class="fa-solid fa-layer-group me-1"></i> Clean Architecture + MVVM
+                        </span>
+                        <span
+                            class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 code-font py-2 px-3">
+                            <i class="fa-solid fa-flask me-1"></i> Con Pruebas Unitarias
+                        </span>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://github.com/Jensosv/IDVision" class="btn-glider-primary" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fa-brands fa-github me-1"></i> Ver Código en GitHub
+                        </a>
+                        <a href="#capturas" class="btn-glider-secondary">
+                            <i class="fa-solid fa-images me-1"></i> Ver Capturas
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Project Quick Specs Box -->
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3 pb-2 border-bottom"
+                            style="border-color: var(--border-color) !important;">
+                            <i class="fa-solid fa-circle-info text-info me-2"></i>Ficha Técnica
+                        </h5>
+                        <ul class="list-unstyled mb-0 code-font small">
+                            <li class="mb-2 d-flex justify-content-between gap-2">
+                                <span class="text-secondary">Plataforma:</span>
+                                <span class="fw-bold text-end">Android Nativo (Kotlin)</span>
+                            </li>
+                            <li class="mb-2 d-flex justify-content-between gap-2">
+                                <span class="text-secondary">UI:</span>
+                                <span class="fw-bold text-end">Jetpack Compose · M3</span>
+                            </li>
+                            <li class="mb-2 d-flex justify-content-between gap-2">
+                                <span class="text-secondary">Arquitectura:</span>
+                                <span class="fw-bold text-end">Clean Arch · MVVM (UDF)</span>
+                            </li>
+                            <li class="mb-2 d-flex justify-content-between gap-2">
+                                <span class="text-secondary">DI & Red:</span>
+                                <span class="fw-bold text-end">Hilt · Retrofit · OkHttp</span>
+                            </li>
+                            <li class="mb-2 d-flex justify-content-between gap-2">
+                                <span class="text-secondary">Cámara & OCR:</span>
+                                <span class="fw-bold text-end">CameraX · Azure AI Vision</span>
+                            </li>
+                            <li class="d-flex justify-content-between gap-2">
+                                <span class="text-secondary">Repositorio:</span>
+                                <a href="https://github.com/Jensosv/IDVision" class="text-success fw-bold text-decoration-none"
+                                    target="_blank" rel="noopener noreferrer">Público (GitHub)</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CASE STUDY CONTENT -->
+    <main class="container my-5">
+        <!-- SECCIÓN 1: CONTEXTO Y SOLUCIÓN -->
+        <section class="mb-5">
+            <span class="section-tag mb-2"><i class="fa-solid fa-bullseye"></i> 01. Contexto & Reto</span>
+            <h2 class="section-title d-block mb-4">El Problema y la Solución</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <h5 class="fw-bold mb-3 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>El
+                            Reto Técnico</h5>
+                        <p class="text-secondary mb-3">
+                            Capturar documentos de identidad desde un teléfono suele producir fotos mal encuadradas,
+                            desenfocadas, giradas o con exceso de fondo, degradando la precisión del OCR y obligando al
+                            usuario a repetir el proceso.
+                        </p>
+                        <p class="text-secondary mb-0">
+                            Además, una app de producción debe gestionar permisos de cámara denegados permanentemente,
+                            permitir importar desde galería sin pedir permisos innecesarios de almacenamiento y
+                            adaptarse correctamente a orientación Portrait y Landscape.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <h5 class="fw-bold mb-3 text-success"><i class="fa-solid fa-check-double me-2"></i>La Solución
+                            Implementada</h5>
+                        <p class="text-secondary mb-3">
+                            Se construyó una app modular bajo <strong>Clean Architecture + MVVM</strong> con
+                            <strong>CameraX</strong> a pantalla completa y un marco dibujado en Compose
+                            <code>Canvas</code> con proporción estándar <strong>ISO/IEC 7810 ID-1</strong> que recorta
+                            la imagen exactamente al área visible (WYSIWYG).
+                        </p>
+                        <p class="text-secondary mb-0">
+                            Antes de enviar la imagen a <strong>Azure AI Vision (2024-02-01)</strong>, el usuario puede
+                            revisarla, rotarla 90° fuera del hilo principal o repetir la captura. Los datos extraídos
+                            se presentan en pestañas (frontal/reverso) con porcentaje de precisión, copiar y compartir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CARACTERÍSTICAS PRINCIPALES -->
+        <section class="mb-5">
+            <span class="section-tag mb-2"><i class="fa-solid fa-cubes"></i> 02. Funcionalidades</span>
+            <h2 class="section-title d-block mb-4">Características Principales</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-item-box">
+                        <div class="card-icon-badge mb-3">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Escáner CameraX</h5>
+                        <p class="text-secondary small mb-0">
+                            Captura en alta resolución en memoria con <code>ImageCapture</code> + <code>ViewPort</code>,
+                            enfoque táctil animado (<em>tap-to-focus</em>), linterna y recorte exacto ISO/IEC 7810 ID-1.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-item-box">
+                        <div class="card-icon-badge mb-3">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Frontal y Reverso</h5>
+                        <p class="text-secondary small mb-0">
+                            Escaneo de ambos lados en una sola pantalla reutilizable, modo revisión con rotación de 90°
+                            y resultados en pestañas con precisión, copiar y compartir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-item-box">
+                        <div class="card-icon-badge mb-3">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Galería sin Permisos</h5>
+                        <p class="text-secondary small mb-0">
+                            Importación de imágenes usando el <strong>Photo Picker</strong> nativo de Android
+                            (<code>PickVisualMedia</code>), sin solicitar permisos de almacenamiento.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-item-box">
+                        <div class="card-icon-badge mb-3">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Adaptable & Resiliente</h5>
+                        <p class="text-secondary small mb-0">
+                            Soporte completo Portrait y Landscape, Material 3 Claro/Oscuro, ícono adaptativo vectorial y
+                            manejo robusto de permisos denegados y errores de red/OCR.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ARQUITECTURA Y PRUEBAS -->
+        <section class="mb-5">
+            <span class="section-tag mb-2"><i class="fa-solid fa-diagram-project"></i> 03. Arquitectura</span>
+            <h2 class="section-title d-block mb-4">Clean Architecture & Estructura</h2>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="glass-card h-100">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-layer-group text-info me-2"></i>Flujo de
+                            Dependencias</h5>
+                        <pre class="arch-code-block mb-3"><code>ui (Jetpack Compose + ViewModel + StateFlow)
+  │
+  ▼
+domain (Kotlin puro: Modelos, Interfaz, Caso de Uso)
+  ▲
+  │ (Inversión de Dependencias con Hilt @Binds)
+data (Retrofit + kotlinx-serialization DTOs, Mappers)</code></pre>
+                        <p class="text-secondary small mb-0">
+                            La capa <code>domain</code> está implementada 100% en Kotlin puro, sin dependencias de
+                            Android ni librerías de red. Las credenciales de Azure AI Vision se leen desde
+                            <code>local.properties</code> (ignorado por Git) y se exponen mediante
+                            <code>BuildConfig</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="glass-card h-100">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-folder-tree text-warning me-2"></i>Estructura de
+                            Paquetes</h5>
+                        <pre class="arch-code-block mb-3"><code>dev.emlabs.idvision
+├── domain   # ScannedDocument, OcrRepository, UseCase
+├── data     # AzureVisionApi, DTOs (2024-02-01 + fallback)
+├── di       # NetworkModule, RepositoryModule (Hilt)
+└── ui       # Material 3 Theme, ScannerScreen, ViewModel</code></pre>
+                        <p class="text-secondary small mb-0">
+                            <strong>Pruebas unitarias (JUnit 4 + Coroutines Test):</strong> cubren
+                            <code>AnalyzeIdDocumentUseCase</code>, <code>OcrResponseMapper</code> (formato
+                            <code>2024-02-01</code> y fallback legacy <code>2023-02-01-preview</code>) y las
+                            transiciones de estado de <code>ScannerViewModel</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CAPTURAS DE PANTALLA -->
+        <section class="mb-5" id="capturas">
+            <span class="section-tag mb-2"><i class="fa-solid fa-images"></i> 04. Demostración Visual</span>
+            <h2 class="section-title d-block mb-4">Capturas de la Aplicación</h2>
+
+            <!-- Portrait -->
+            <h5 class="fw-bold mb-3 text-secondary code-font">Flujo Principal (Portrait)</h5>
+            <div class="row g-4 mb-5">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_portrait.jpeg"
+                            data-title="Escáner CameraX (Portrait)">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_portrait.jpeg"
+                                alt="Escáner Portrait" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-1">1. Escáner</h6>
+                            <p class="text-secondary small mb-0">CameraX con marco ISO/IEC 7810 ID-1.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/scan_tips_dialog.jpeg"
+                            data-title="Consejos de Escaneo">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/scan_tips_dialog.jpeg"
+                                alt="Consejos de escaneo" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-1">2. Consejos</h6>
+                            <p class="text-secondary small mb-0">Guía visual para una captura nítida.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/preview_doc_to_scan.jpeg"
+                            data-title="Revisión y Rotación del Documento">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/preview_doc_to_scan.jpeg"
+                                alt="Revisión de documento" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-1">3. Revisión</h6>
+                            <p class="text-secondary small mb-0">Rotación 90° antes de enviar al OCR.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/info_extracted_dialog.jpeg"
+                            data-title="Datos Extraídos por Azure AI Vision">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/info_extracted_dialog.jpeg"
+                                alt="Datos extraídos" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-1">4. Datos Extraídos</h6>
+                            <p class="text-secondary small mb-0">Pestañas, precisión, copiar y compartir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Landscape -->
+            <h5 class="fw-bold mb-3 text-secondary code-font">Diseño Adaptable (Landscape)</h5>
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper landscape" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_landscape.jpeg"
+                            data-title="Escáner (Landscape)">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_landscape.jpeg"
+                                alt="Escáner Landscape" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-0">Escáner Landscape</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper landscape" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/preview_doc_to_scan_landscape.jpeg"
+                            data-title="Revisión (Landscape)">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/preview_doc_to_scan_landscape.jpeg"
+                                alt="Revisión Landscape" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-0">Revisión Landscape</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="screenshot-card">
+                        <div class="screenshot-img-wrapper landscape" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                            data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/info_extracted_landscape_dialog.jpeg"
+                            data-title="Resultados (Landscape)">
+                            <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/info_extracted_landscape_dialog.jpeg"
+                                alt="Resultados Landscape" loading="lazy">
+                        </div>
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mb-0">Resultados Landscape</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra captures collapsible -->
+            <div class="text-center mt-3">
+                <button class="btn btn-sm btn-glider-secondary" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#extraScreenshots" aria-expanded="false" aria-controls="extraScreenshots">
+                    <i class="fa-solid fa-layer-group me-1"></i> Ver más capturas (inicio, permisos y galería)
+                </button>
+            </div>
+            <div class="collapse mt-4" id="extraScreenshots">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="screenshot-card">
+                            <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                                data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/open_idvision.jpeg"
+                                data-title="Inicio IDVision">
+                                <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/open_idvision.jpeg"
+                                    alt="Inicio IDVision" loading="lazy">
+                            </div>
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-0">Inicio</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="screenshot-card">
+                            <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                                data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/request_camera_permission.jpeg"
+                                data-title="Solicitud de Permiso de Cámara">
+                                <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/request_camera_permission.jpeg"
+                                    alt="Solicitud de permiso de cámara" loading="lazy">
+                            </div>
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-0">Permiso de Cámara</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="screenshot-card">
+                            <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                                data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/camera_permission_declined.jpeg"
+                                data-title="Permiso de Cámara Bloqueado">
+                                <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/camera_permission_declined.jpeg"
+                                    alt="Permiso de cámara bloqueado" loading="lazy">
+                            </div>
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-0">Permiso Bloqueado</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="screenshot-card">
+                            <div class="screenshot-img-wrapper portrait" data-bs-toggle="modal" data-bs-target="#imageLightbox"
+                                data-img="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/gallery_access.jpeg"
+                                data-title="Galería (Photo Picker)">
+                                <img src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/gallery_access.jpeg"
+                                    alt="Photo Picker sin permisos" loading="lazy">
+                            </div>
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-0">Galería (Photo Picker)</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: STACK TECNOLÓGICO -->
+        <section class="mb-5">
+            <span class="section-tag mb-2"><i class="fa-solid fa-code"></i> 05. Stack Tecnológico</span>
+            <h2 class="section-title d-block mb-4">Tecnologías Utilizadas</h2>
+
+            <div class="glass-card">
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="tech-badge tech-android">Kotlin</span>
+                    <span class="tech-badge">Jetpack Compose</span>
+                    <span class="tech-badge">Material 3</span>
+                    <span class="tech-badge">Custom Canvas</span>
+                    <span class="tech-badge">Clean Architecture</span>
+                    <span class="tech-badge">MVVM / StateFlow</span>
+                    <span class="tech-badge">Hilt (KSP)</span>
+                    <span class="tech-badge">Retrofit & OkHttp</span>
+                    <span class="tech-badge">kotlinx.serialization</span>
+                    <span class="tech-badge">CameraX</span>
+                    <span class="tech-badge">Coroutines</span>
+                    <span class="tech-badge">Azure AI Vision OCR</span>
+                    <span class="tech-badge">JUnit 4</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM CALL TO ACTION -->
+        <div class="glass-card text-center p-5 mt-5">
+            <h3 class="fw-bold mb-3">¿Quieres explorar el código fuente?</h3>
+            <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">
+                El repositorio completo de <strong>IDVision</strong> está disponible públicamente en GitHub, incluyendo
+                la configuración de Azure AI Vision y la suite de pruebas unitarias.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://github.com/Jensosv/IDVision" class="btn-glider-primary" target="_blank"
+                    rel="noopener noreferrer">
+                    <i class="fa-brands fa-github me-1"></i> Ver Repositorio
+                </a>
+                <a href="https://wa.me/50369758576?text=Hola%20Edwin,%20vi%20tu%20caso%20de%20estudio%20de%20IDVision%20y%20me%20gustar%C3%ADa%20conversar"
+                    class="btn-glider-secondary" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp me-1"></i> Conversar en WhatsApp
+                </a>
+                <a href="index.html#projects" class="btn-glider-secondary">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Volver a Proyectos
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="modal fade" id="imageLightbox" tabindex="-1" aria-labelledby="imageLightboxLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="imageLightboxLabel">Captura</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center p-3" style="background: #0b0f19;">
+                    <img loading="lazy" id="imageLightboxImg" src="https://raw.githubusercontent.com/Jensosv/IDVision/main/docs/screenshots/home_portrait.jpeg"
+                        alt="Vista ampliada" class="img-fluid rounded" style="max-height: 78vh;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-4 mt-5" style="background: var(--glass-bg); border-top: 1px solid var(--border-color);">
+        <div class="container text-center">
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <a href="https://www.linkedin.com/in/edwinmart%C3%ADnez/" class="text-secondary text-decoration-none"
+                    target="_blank" title="LinkedIn" rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin fa-2x"></i>
+                </a>
+                <a href="https://github.com/Jensosv" class="text-secondary text-decoration-none" target="_blank"
+                    title="GitHub" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github fa-2x"></i>
+                </a>
+            </div>
+            <p class="text-secondary mb-0 small">
+                © <span id="current-year">2026</span> Edwin Martínez.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        const lightboxModal = document.getElementById("imageLightbox");
+        if (lightboxModal) {
+            lightboxModal.addEventListener("show.bs.modal", (event) => {
+                const trigger = event.relatedTarget;
+                if (!trigger) return;
+                const imgSrc = trigger.getAttribute("data-img");
+                const title = trigger.getAttribute("data-title");
+                const modalImg = document.getElementById("imageLightboxImg");
+                const modalTitle = document.getElementById("imageLightboxLabel");
+                if (imgSrc && modalImg) modalImg.src = imgSrc;
+                if (title && modalTitle) modalTitle.textContent = title;
+            });
+        }
+    </script>
+</body>
+
+</html>

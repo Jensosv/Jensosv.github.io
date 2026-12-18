@@ -16,6 +16,7 @@
     --glider-pill-color: #00ff88;
 }
 
+html.light-mode,
 body.light-mode {
     --bg-color: #f8f9fa;
     --bg-surface: #ffffff;
@@ -883,20 +884,62 @@ body.light-mode .glass-card:hover .card-icon-badge {
     font-size: 0.85rem;
 }
 
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-    gap: 18px;
-    text-align: center;
+.tools-marquee {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
     margin-top: 20px;
+    padding: 8px 0;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.tools-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 18px;
+    animation: toolsMarqueeScroll 28s linear infinite;
+}
+
+.tools-marquee:hover .tools-marquee-track {
+    animation-play-state: paused;
+}
+
+.tools-marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 18px;
+}
+
+@keyframes toolsMarqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-50% - 9px));
+    }
 }
 
 .tool-item {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 14px;
-    padding: 16px 10px;
+    padding: 16px 14px;
+    min-width: 118px;
+    flex-shrink: 0;
+    text-align: center;
     transition: all 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tools-marquee-track {
+        animation: none;
+    }
+    .tools-marquee {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
 }
 
 .tool-item i {
@@ -925,10 +968,77 @@ body.light-mode .glass-card:hover .card-icon-badge {
 }
 
 /* Projects Section */
+.projects-carousel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.projects-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+}
+
+.projects-nav-btn:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    box-shadow: 0 4px 14px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+.projects-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.projects-carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 4px 18px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.projects-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.project-slide {
+    flex: 0 0 calc((100% - 48px) / 3);
+    scroll-snap-align: start;
+    display: flex;
+}
+
+@media (max-width: 991px) {
+    .project-slide {
+        flex: 0 0 calc((100% - 24px) / 2);
+    }
+}
+
+@media (max-width: 767px) {
+    .project-slide {
+        flex: 0 0 88%;
+    }
+}
+
 .project-card {
     display: flex;
     flex-direction: column;
     height: 100%;
+    width: 100%;
 }
 
 .project-img-preview {
@@ -953,6 +1063,49 @@ body.light-mode .glass-card:hover .card-icon-badge {
 .project-card:hover .project-img-preview img {
     transform: scale(1.05);
 }
+
+/* Console-style preview for projects without screenshots */
+.project-terminal-preview {
+    height: 160px;
+    padding: 12px 14px;
+    background: #0b0f19;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-terminal-preview {
+    transform: scale(1.03);
+}
+
+.project-terminal-preview code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    white-space: nowrap;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.terminal-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.terminal-dots span:nth-child(2) { background: #febc2e; }
+.terminal-dots span:nth-child(3) { background: #28c840; }
+
+.project-terminal-preview .t-prompt { color: #00ff88; }
+.project-terminal-preview .t-step { color: #60a5fa; }
+.project-terminal-preview .t-ok { color: #28c840; }
 
 .project-img-overlay-badge {
     position: absolute;
@@ -1258,19 +1411,19 @@ body.light-mode .contact-action-badge.action-call {
     padding: 0 4px;
 }
 
-/* Theme Toggle Legacy Support */
-.floating-theme-btn {
-    display: none !important;
-}
-
 /* ==========================================================================
    Technology Badge Colors
    ========================================================================== */
+.tech-android { color: #3ddc84 !important; }
+body.light-mode .tech-android { color: #1e8e4f !important; }
+.tech-java { color: #f89820 !important; }
+body.light-mode .tech-java { color: #c2700a !important; }
 .tech-csharp { color: #9b4993 !important; }
 .tech-net { color: #512bd4 !important; }
 .tech-mysql { color: #e48e00 !important; }
 .tech-php { color: #777bb4 !important; }
 .tech-bootstrap { color: #7952b3 !important; }
+.tech-materialize { color: #ee6e73 !important; }
 .tech-html { color: #e34f26 !important; }
 .tech-css { color: #1572b6 !important; }
 .tech-js { color: #f7df1e !important; }
@@ -1279,6 +1432,8 @@ body.light-mode .tech-js { color: #a18d00 !important; }
 /* Tool Icons Brand Colors */
 .color-linux { color: #f5f5f5 !important; }
 body.light-mode .color-linux { color: #000000 !important; }
+.color-windows { color: #00a4ef !important; }
+body.light-mode .color-windows { color: #0078d4 !important; }
 .color-git { color: #F05032 !important; }
 .color-github { color: #ffffff !important; }
 body.light-mode .color-github { color: #181717 !important; }

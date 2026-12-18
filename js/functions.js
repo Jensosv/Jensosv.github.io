@@ -22,15 +22,17 @@ function typeEffect() {
     typingElement.style.color = current.color;
 
     if (!isDeleting) {
-        typingElement.textContent = current.text.substring(0, charIndex + 1);
         charIndex++;
+        typingElement.textContent = current.text.substring(0, charIndex);
 
         if (charIndex === current.text.length) {
-            setTimeout(() => isDeleting = true, 1400);
+            isDeleting = true;
+            setTimeout(typeEffect, 1400);
+            return;
         }
     } else {
-        typingElement.textContent = current.text.substring(0, charIndex - 1);
         charIndex--;
+        typingElement.textContent = current.text.substring(0, charIndex);
 
         if (charIndex === 0) {
             isDeleting = false;
@@ -206,13 +208,15 @@ filterBtns.forEach(btn => {
 });
 
 // 5. Clipboard Helpers with Toast Notification
+let toastTimeout;
 function showToastMessage(msg) {
     const toast = document.getElementById("copyToast");
     if (toast) {
         const textSpan = toast.querySelector("span");
         if (textSpan && msg) textSpan.textContent = msg;
         toast.classList.add("show");
-        setTimeout(() => {
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
             toast.classList.remove("show");
         }, 2600);
     }
@@ -275,6 +279,15 @@ document.querySelectorAll("#current-year, .current-year").forEach((el) => {
     el.textContent = currentYear;
 });
 
+// 7.1 Years of Experience (counted from first job: Nov 2019)
+const careerStart = new Date(2019, 10, 1);
+const now = new Date();
+let yearsOfExperience = now.getFullYear() - careerStart.getFullYear();
+if (now.getMonth() < careerStart.getMonth()) yearsOfExperience--;
+document.querySelectorAll(".js-years").forEach((el) => {
+    el.textContent = yearsOfExperience;
+});
+
 // 8. Intersection Observer for Scroll Animations
 const observerOptions = {
     root: null,
@@ -295,6 +308,52 @@ document.querySelectorAll('.fade-in').forEach(element => {
     observer.observe(element);
 });
 
+// 9. Projects Horizontal Carousel Controls
+const projectsTrack = document.getElementById("projectsTrack");
+const projectsPrevBtn = document.getElementById("projectsPrevBtn");
+const projectsNextBtn = document.getElementById("projectsNextBtn");
+const projectsCounter = document.getElementById("projectsCounter");
+
+function updateProjectsCarouselUI() {
+    if (!projectsTrack) return;
+    const maxScroll = Math.max(0, projectsTrack.scrollWidth - projectsTrack.clientWidth);
+    if (projectsPrevBtn) {
+        projectsPrevBtn.disabled = projectsTrack.scrollLeft <= 2;
+    }
+    if (projectsNextBtn) {
+        projectsNextBtn.disabled = projectsTrack.scrollLeft >= maxScroll - 2;
+    }
+    if (projectsCounter) {
+        const slides = projectsTrack.querySelectorAll(".project-slide");
+        const total = slides.length;
+        if (total > 0) {
+            const firstSlide = slides[0];
+            const step = firstSlide.offsetWidth + 24;
+            const visibleCount = Math.max(1, Math.round(projectsTrack.clientWidth / step));
+            const currentIndex = Math.min(total - visibleCount, Math.round(projectsTrack.scrollLeft / step));
+            const endNum = Math.min(total, currentIndex + visibleCount);
+            projectsCounter.textContent = `${currentIndex + 1}–${endNum} / ${total}`;
+        }
+    }
+}
+
+function scrollProjectsBy(direction) {
+    if (!projectsTrack) return;
+    const firstSlide = projectsTrack.querySelector(".project-slide");
+    const step = firstSlide ? firstSlide.offsetWidth + 24 : 360;
+    projectsTrack.scrollBy({ left: direction * step, behavior: "smooth" });
+}
+
+if (projectsPrevBtn) {
+    projectsPrevBtn.addEventListener("click", () => scrollProjectsBy(-1));
+}
+if (projectsNextBtn) {
+    projectsNextBtn.addEventListener("click", () => scrollProjectsBy(1));
+}
+if (projectsTrack) {
+    projectsTrack.addEventListener("scroll", () => updateProjectsCarouselUI(), { passive: true });
+}
+
 // Initialize on DOM Ready
 document.addEventListener("DOMContentLoaded", () => {
     typeEffect();
@@ -302,10 +361,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (initialTab) {
         setTimeout(() => updateGliderPill(initialTab), 150);
     }
+    updateProjectsCarouselUI();
 });
 
 // Adjust indicator on window resize
 window.addEventListener("resize", () => {
     const activeBtn = document.querySelector(`.glider-tab-btn[data-target="${activeGliderSection}"]`);
     if (activeBtn) updateGliderPill(activeBtn);
+    updateProjectsCarouselUI();
 });
